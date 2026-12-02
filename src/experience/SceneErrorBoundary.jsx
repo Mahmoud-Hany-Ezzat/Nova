@@ -21,7 +21,7 @@ export class SceneErrorBoundary extends Component {
     render() {
         if (this.state.hasError) {
             return (
-                <div className="hero-error" role="status">
+                <div className="scene-error" role="status">
                     <p>The 3D scene couldn&apos;t load. Everything else on the page still works.</p>
                 </div>
             );

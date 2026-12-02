@@ -1,6 +1,6 @@
 # Nova — A New Balance Concept
 
-An independent product-launch concept for a New Balance performance shoe. Nova brings together a scroll-directed 3D reveal, editorial product storytelling, and a considered collection page.
+An independent product-page concept for a New Balance running shoe. A pinned 3D viewer sits beside the buy box: picking a colorway recolours the model, and scrolling through the product chapters moves the camera to the part of the shoe each one describes.
 
 > Nova is an independent design concept and is not affiliated with, endorsed by, or produced by New Balance Athletics, Inc. All New Balance trademarks belong to their respective owner.
 
@@ -26,8 +26,9 @@ Create a production build with `npm run build` and serve it with `npm run start`
 
 ```text
 app/                 App Router layout, page, and global styles
-src/components/      Navigation, product sections, and footer
-src/experience/      Scroll narrative, camera rig, and 3D scene
+src/product.js       Product data: colorways, sizes, chapters, specs, FAQ
+src/components/      Navigation, product stage and buy box, page sections, footer
+src/experience/      Camera waypoints, camera rig, and 3D scene
 src/assets/          Product detail photography
 public/              GLB model and self-hosted Draco decoder
 ```

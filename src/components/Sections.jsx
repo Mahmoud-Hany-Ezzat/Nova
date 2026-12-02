@@ -1,0 +1,75 @@
+import Image from "next/image";
+import BottomImage from "../assets/bottom.jpg";
+import DarkImage from "../assets/dark.jpg";
+import LightImage from "../assets/light.jpg";
+import SideImage from "../assets/side.jpg";
+import { faqs, specs } from "../product";
+
+const details = [
+    { image: SideImage, alt: "Nova in profile, showing the knit upper and rocker shape", caption: "Profile", wide: true },
+    { image: BottomImage, alt: "Nova outsole with rubber at the heel and forefoot", caption: "Outsole" },
+    { image: LightImage, alt: "Nova three-quarter view against a warm studio backdrop", caption: "Three-quarter" },
+    { image: DarkImage, alt: "Nova under a single spotlight on a dark set", caption: "Low light", wide: true },
+];
+
+export function Specs() {
+    return (
+        <section id="specs" className="section specs">
+            <header className="section-head">
+                <h2 className="section-title">Specifications</h2>
+                <p className="section-lede">Measured on a US Men&apos;s 9. Figures describe the concept.</p>
+            </header>
+            <dl className="spec-table">
+                {specs.map(([term, value]) => (
+                    <div key={term}>
+                        <dt>{term}</dt>
+                        <dd>{value}</dd>
+                    </div>
+                ))}
+            </dl>
+        </section>
+    );
+}
+
+export function Details() {
+    return (
+        <section id="details" className="section details">
+            <header className="section-head">
+                <h2 className="section-title">Details</h2>
+                <p className="section-lede">Studio photography of the Nova sample.</p>
+            </header>
+            <div className="detail-grid">
+                {details.map((item) => (
+                    <figure key={item.caption} className={`detail${item.wide ? " detail-wide" : ""}`}>
+                        <Image
+                            src={item.image}
+                            alt={item.alt}
+                            placeholder="blur"
+                            fill
+                            sizes={item.wide ? "(max-width: 760px) 100vw, 60vw" : "(max-width: 760px) 100vw, 40vw"}
+                        />
+                        <figcaption>{item.caption}</figcaption>
+                    </figure>
+                ))}
+            </div>
+        </section>
+    );
+}
+
+export function Faq() {
+    return (
+        <section id="faq" className="section faq">
+            <header className="section-head">
+                <h2 className="section-title">Questions</h2>
+            </header>
+            <div className="faq-list">
+                {faqs.map((item) => (
+                    <details key={item.q}>
+                        <summary>{item.q}</summary>
+                        <p>{item.a}</p>
+                    </details>
+                ))}
+            </div>
+        </section>
+    );
+}
