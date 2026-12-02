@@ -8,7 +8,7 @@ An independent product-launch concept for a New Balance performance shoe. Nova b
 
 - Next.js App Router with server-rendered page sections
 - React Three Fiber, Three.js, and drei for the client-only product experience
-- GSAP ScrollTrigger for scroll-scrubbed camera choreography
+- A small requestAnimationFrame scroll tracker drives the scroll-scrubbed camera choreography
 - CSS for the responsive editorial layout
 
 The 3D experience is loaded on the client and split from the initial page render. The product images and copy render with the page, while Draco assets are self-hosted under `public/draco`.

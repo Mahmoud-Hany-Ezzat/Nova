@@ -25,7 +25,6 @@ export const scenes = [
         cta: true,
         ctaLabel: "Explore Nova",
         ctaHref: "#shop",
-        scrollPrompt: "Scroll to begin the descent",
     },
     {
         id: "mesh",
