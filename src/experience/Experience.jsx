@@ -17,13 +17,14 @@ function useIsMobile() {
     return isMobile;
 }
 
-export function Experience({ progressRef }) {
+export function Experience({ progressRef, active = true }) {
     const keyLightRef = useRef();
     const rimLightRef = useRef();
     const isMobile = useIsMobile();
 
     return (
         <Canvas
+            frameloop={active ? "always" : "never"}
             shadows={!isMobile}
             dpr={isMobile ? [1, 1.15] : [1, 1.5]}
             camera={{ position: [0, 0.6, 4.6], fov: 45 }}
