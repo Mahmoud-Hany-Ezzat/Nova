@@ -6,6 +6,7 @@ import { chapters, colorways } from "../product";
 import { clamp01, scenes } from "../experience/scenes";
 import { SceneErrorBoundary } from "../experience/SceneErrorBoundary";
 import { BuyBox } from "./BuyBox";
+import { MarkerPlate } from "./MarkerPlate";
 
 // Request the WebGL chunk as soon as this module runs on the client, so it
 // downloads in parallel with hydration (the GLB and Draco files are already
@@ -16,21 +17,39 @@ const Experience = dynamic(
     { ssr: false, loading: () => <div className="stage-placeholder" aria-hidden="true" /> },
 );
 
+// The reading line: the middle of the viewport, or on phones (where the
+// stage pins over the top of the screen) the middle of the area below it.
+function readingLine() {
+    const stage = document.querySelector(".pdp-stage");
+    const stacked = window.matchMedia("(max-width: 899px)").matches;
+    const top = stacked && stage ? stage.getBoundingClientRect().bottom : 0;
+    return (Math.max(0, top) + window.innerHeight) / 2;
+}
+
 // Higher = the camera catches up with the scroll position faster.
 const SCRUB_RATE = 6;
+// The course drawn on the stage's map: a long loop that ends back near town.
+const ROUTE = "M12 98 C 38 104, 52 70, 74 64 S 104 82, 122 66 S 136 22, 162 24 S 196 46, 188 84";
+const MAP_BOX = "0 0 200 112";
+
+const stateFor = (index, active) => (index < active ? "passed" : index === active ? "active" : "ahead");
 
 export function ProductExperience() {
     const [colorway, setColorway] = useState(colorways[0]);
     const [sceneActive, setSceneActive] = useState(true);
     const sectionRef = useRef(null);
     const blockRefs = useRef([]);
-    const chapterLinkRefs = useRef([]);
-    const progressFillRef = useRef(null);
+    const markerRefs = useRef({}); // every plate and map dot that shows marker state
+    const routeRef = useRef(null);
+    const runnerRef = useRef(null);
+    const dotRefs = useRef([]);
     const progressRef = useRef(0);
 
     useEffect(() => {
         const section = sectionRef.current;
         const blocks = blockRefs.current;
+        const route = routeRef.current;
+        const length = route.getTotalLength();
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
         const last = blocks.length - 1;
         let target = 0;
@@ -39,15 +58,30 @@ export function ProductExperience() {
         let lastTime = 0;
         let activeIndex = -1;
 
+        // Pin each marker dot to its distance along the route.
+        route.style.strokeDasharray = `${length}`;
+        dotRefs.current.forEach((dot, i) => {
+            const point = route.getPointAtLength((length * i) / last);
+            dot.setAttribute("cx", point.x);
+            dot.setAttribute("cy", point.y);
+        });
+
         const render = (progress) => {
             progressRef.current = progress;
-            if (progressFillRef.current) progressFillRef.current.style.transform = `scaleY(${progress})`;
+
+            // The course draws itself up to the runner as you scroll.
+            route.style.strokeDashoffset = `${length * (1 - progress)}`;
+            const at = route.getPointAtLength(length * progress);
+            runnerRef.current.setAttribute("transform", `translate(${at.x} ${at.y})`);
 
             const index = Math.round(progress * last);
             if (index !== activeIndex) {
                 activeIndex = index;
-                chapterLinkRefs.current.forEach((link, i) => {
-                    if (link) link.toggleAttribute("aria-current", i === index);
+                Object.values(markerRefs.current).forEach((el) => {
+                    if (!el) return;
+                    const i = Number(el.dataset.marker);
+                    el.dataset.state = stateFor(i, index);
+                    if (el.tagName === "BUTTON") el.toggleAttribute("aria-current", i === index);
                 });
             }
         };
@@ -56,7 +90,7 @@ export function ProductExperience() {
         // viewport, so the camera lands on a chapter's waypoint exactly when
         // that chapter is centred, whatever the blocks' heights.
         const measure = () => {
-            const mid = window.innerHeight / 2;
+            const mid = readingLine();
             const centers = blocks.map((block) => {
                 const rect = block.getBoundingClientRect();
                 return rect.top + rect.height / 2;
@@ -116,7 +150,17 @@ export function ProductExperience() {
 
     const goTo = (index) => {
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        blockRefs.current[index]?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+        const block = blockRefs.current[index];
+        if (!block) return;
+        const rect = block.getBoundingClientRect();
+        window.scrollTo({
+            top: window.scrollY + rect.top + rect.height / 2 - readingLine(),
+            behavior: reduce ? "auto" : "smooth",
+        });
+    };
+
+    const registerMarker = (key) => (el) => {
+        markerRefs.current[key] = el;
     };
 
     return (
@@ -127,25 +171,48 @@ export function ProductExperience() {
                         <Experience progressRef={progressRef} tint={colorway.tint} active={sceneActive} />
                     </SceneErrorBoundary>
                 </div>
-                <nav className="stage-chapters" aria-label="Product chapters">
-                    <span className="stage-track" aria-hidden="true">
-                        <span ref={progressFillRef} className="stage-track-fill" />
-                    </span>
-                    <ol>
+
+                <nav className="course-map" aria-label="Course: product chapters">
+                    <svg viewBox={MAP_BOX} className="course-svg" aria-hidden="true">
+                        <path d={ROUTE} className="course-planned" />
+                        <path d={ROUTE} className="course-run" ref={routeRef} />
+                        {scenes.map((scene, i) => (
+                            <circle
+                                key={scene.id}
+                                r="4"
+                                className="course-dot"
+                                data-marker={i}
+                                data-state={stateFor(i, 0)}
+                                ref={(el) => {
+                                    dotRefs.current[i] = el;
+                                    registerMarker(`dot-${i}`)(el);
+                                }}
+                            />
+                        ))}
+                        <g ref={runnerRef} className="course-runner">
+                            <circle r="6.5" />
+                        </g>
+                    </svg>
+                    <ol className="course-legend">
                         {scenes.map((scene, i) => (
                             <li key={scene.id}>
                                 <button
                                     type="button"
-                                    ref={(el) => (chapterLinkRefs.current[i] = el)}
-                                    onClick={() => goTo(i)}
+                                    className="plate"
+                                    data-marker={i}
+                                    data-state={stateFor(i, 0)}
                                     aria-current={i === 0 ? "true" : undefined}
+                                    aria-label={`${scene.marker}: ${scene.label}`}
+                                    ref={registerMarker(`legend-${i}`)}
+                                    onClick={() => goTo(i)}
                                 >
-                                    {scene.label}
+                                    {scene.marker}
                                 </button>
                             </li>
                         ))}
                     </ol>
                 </nav>
+
                 <p className="stage-caption" aria-live="polite">
                     {colorway.name}
                 </p>
@@ -153,7 +220,10 @@ export function ProductExperience() {
 
             <div className="pdp-info">
                 <div className="pdp-block pdp-block-buy" ref={(el) => (blockRefs.current[0] = el)}>
-                    <BuyBox colorway={colorway} onColorwayChange={setColorway} />
+                    <div className="block-inner">
+                        <MarkerPlate index={0} label={scenes[0].marker} innerRef={registerMarker("block-0")} />
+                        <BuyBox colorway={colorway} onColorwayChange={setColorway} />
+                    </div>
                 </div>
                 {chapters.map((chapter, i) => (
                     <article
@@ -162,10 +232,16 @@ export function ProductExperience() {
                         className="pdp-block chapter"
                         ref={(el) => (blockRefs.current[i + 1] = el)}
                     >
-                        <span className="chapter-index">{chapter.index}</span>
-                        <h2 className="chapter-title">{chapter.title}</h2>
-                        <p className="chapter-body">{chapter.body}</p>
-                        {chapter.note && <p className="chapter-note">{chapter.note}</p>}
+                        <div className="block-inner chapter-copy">
+                            <MarkerPlate
+                                index={i + 1}
+                                label={scenes[i + 1].marker}
+                                innerRef={registerMarker(`block-${i + 1}`)}
+                            />
+                            <h2 className="chapter-title">{chapter.title}</h2>
+                            <p className="chapter-body">{chapter.body}</p>
+                            {chapter.note && <p className="chapter-note">{chapter.note}</p>}
+                        </div>
                     </article>
                 ))}
             </div>
