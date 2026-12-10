@@ -1,17 +1,12 @@
 import "./globals.css";
 import { preload } from "react-dom";
-import { DM_Sans, Manrope } from "next/font/google";
+import { Overpass } from "next/font/google";
 
-// Self-hosted at build time by next/font: no request to Google at runtime and
-// no layout shift while the fonts swap in.
-const bodyFont = DM_Sans({
+// Overpass descends from Highway Gothic, the lettering on road signs, which
+// is the world this page is built on. Self-hosted at build time by next/font.
+const signFont = Overpass({
   subsets: ["latin"],
-  variable: "--font-body",
-  fallback: ["system-ui", "sans-serif"],
-});
-const displayFont = Manrope({
-  subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-sign",
   fallback: ["system-ui", "sans-serif"],
 });
 
@@ -64,7 +59,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#f4f3ef",
+  themeColor: "#262724",
 };
 
 const jsonLd = {
@@ -85,7 +80,7 @@ export default function RootLayout({ children }) {
   preload("/draco/draco_decoder.wasm", fetchPreload);
 
   return (
-    <html lang="en" className={`${bodyFont.variable} ${displayFont.variable}`}>
+    <html lang="en" className={signFont.variable}>
       {/* Browser extensions often inject attributes into <body> before hydration. */}
       <body suppressHydrationWarning>
         <script
