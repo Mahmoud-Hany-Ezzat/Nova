@@ -30,12 +30,12 @@ export function BuyBox({ colorway, onColorwayChange }) {
     };
 
     return (
-        <div className="buy">
-            <p className="buy-eyebrow">
-                Concept <span aria-hidden="true">·</span> {product.category}
-            </p>
+        <div className="buy sign">
             <h1 className="buy-title">{product.name}</h1>
-            <p className="buy-price">{product.price}</p>
+            <p className="buy-meta">
+                <span className="buy-price">{product.price}</span>
+                <span>Concept price for a {product.category.toLowerCase()} shoe</span>
+            </p>
             <p className="buy-summary">{product.summary}</p>
 
             <fieldset className="option">
@@ -49,6 +49,7 @@ export function BuyBox({ colorway, onColorwayChange }) {
                                 type="radio"
                                 name="colorway"
                                 value={item.id}
+                                aria-label={item.name}
                                 checked={item.id === colorway.id}
                                 onChange={() => onColorwayChange(item)}
                             />
@@ -102,12 +103,14 @@ export function BuyBox({ colorway, onColorwayChange }) {
             </dl>
 
             {notice && (
-                <div className="toast" role="status">
+                <div className="toast sign" role="status">
                     <span>
                         <strong>Email draft opened.</strong> Check your mail app and press send.
                     </span>
                     <button type="button" aria-label="Dismiss" onClick={() => setNotice(false)}>
-                        ×
+                        <svg viewBox="0 0 16 16" aria-hidden="true" fill="none">
+                            <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+                        </svg>
                     </button>
                 </div>
             )}

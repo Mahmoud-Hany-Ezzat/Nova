@@ -19,14 +19,16 @@ export function Specs() {
                 <h2 className="section-title">Specifications</h2>
                 <p className="section-lede">Measured on a US Men&apos;s 9. Figures describe the concept.</p>
             </header>
-            <dl className="spec-table">
-                {specs.map(([term, value]) => (
-                    <div key={term}>
-                        <dt>{term}</dt>
-                        <dd>{value}</dd>
-                    </div>
-                ))}
-            </dl>
+            <div className="sign spec-sign">
+                <dl className="spec-table">
+                    {specs.map(([term, value]) => (
+                        <div key={term}>
+                            <dt>{term}</dt>
+                            <dd>{value}</dd>
+                        </div>
+                    ))}
+                </dl>
+            </div>
         </section>
     );
 }
@@ -48,7 +50,7 @@ export function Details() {
                             fill
                             sizes={item.wide ? "(max-width: 760px) 100vw, 60vw" : "(max-width: 760px) 100vw, 40vw"}
                         />
-                        <figcaption>{item.caption}</figcaption>
+                        <figcaption className="plate detail-plate">{item.caption}</figcaption>
                     </figure>
                 ))}
             </div>
@@ -65,7 +67,12 @@ export function Faq() {
             <div className="faq-list">
                 {faqs.map((item) => (
                     <details key={item.q}>
-                        <summary>{item.q}</summary>
+                        <summary>
+                            {item.q}
+                            <svg viewBox="0 0 18 18" aria-hidden="true" fill="none">
+                                <path d="M9 2.5v13M2.5 9h13" />
+                            </svg>
+                        </summary>
                         <p>{item.a}</p>
                     </details>
                 ))}
