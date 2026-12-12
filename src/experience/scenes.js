@@ -6,7 +6,7 @@
 export const scenes = [
     {
         id: "overview",
-        label: "overview",
+        label: "Overview",
         progress: 0,
         camera: { position: [-0.5, 0.45, 4.3], target: [-0.45, -0.02, 0] },
         light: { keyIntensity: 1.9, rimIntensity: 1 },
@@ -14,7 +14,7 @@ export const scenes = [
     },
     {
         id: "upper",
-        label: "upper",
+        label: "Upper",
         progress: 1 / 3,
         camera: { position: [3.2, 1.6, 3.4], target: [-0.3, 0.1, 0] },
         light: { keyIntensity: 1.8, rimIntensity: 1.3 },
@@ -22,7 +22,7 @@ export const scenes = [
     },
     {
         id: "midsole",
-        label: "midsole",
+        label: "Midsole",
         progress: 2 / 3,
         camera: { position: [1.2, -0.45, 3.7], target: [-0.25, -0.3, 0] },
         light: { keyIntensity: 2, rimIntensity: 0.9 },
@@ -30,7 +30,7 @@ export const scenes = [
     },
     {
         id: "fit",
-        label: "fit",
+        label: "Fit",
         progress: 1,
         camera: { position: [-2.3, 1.3, 5.4], target: [0, -0.08, 0] },
         light: { keyIntensity: 1.9, rimIntensity: 1.2 },
@@ -43,25 +43,25 @@ export const scenes = [
 export const parts = [
     {
         id: "upper",
-        label: "upper",
+        label: "Upper",
         camera: { position: [1.4, 2.5, 2.6], target: [0.05, 0.15, 0] },
         fov: 34,
     },
     {
         id: "midsole",
-        label: "midsole",
+        label: "Midsole",
         camera: { position: [0.6, -0.5, 3], target: [0, -0.38, 0] },
         fov: 34,
     },
     {
         id: "heel",
-        label: "heel",
+        label: "Heel",
         camera: { position: [-3.4, 0.5, 1.6], target: [-0.7, -0.1, 0] },
         fov: 34,
     },
     {
         id: "outsole",
-        label: "outsole",
+        label: "Outsole",
         camera: { position: [0.3, -2.9, 1.9], target: [0, -0.5, 0] },
         fov: 40,
     },

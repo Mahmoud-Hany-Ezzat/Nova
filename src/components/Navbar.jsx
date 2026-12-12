@@ -16,7 +16,7 @@ export function Navbar() {
     return (
         <header className="site-nav">
             <a className="brand" href="#overview" aria-label="Nova, back to top">
-                nova<span className="brand-tag">concept</span>
+                Nova<span className="brand-tag">Concept</span>
             </a>
             <nav className="nav-links" aria-label="Main">
                 {links.map(([href, label]) => (

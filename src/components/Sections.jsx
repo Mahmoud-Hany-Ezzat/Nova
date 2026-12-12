@@ -38,7 +38,7 @@ export function Details() {
         <section id="details" className="section details">
             <header className="section-head">
                 <h2 className="section-title">Details</h2>
-                <p className="section-lede">Studio photography of the Nova sample.</p>
+                <p className="section-lede">Four views of the concept.</p>
             </header>
             <div className="detail-grid">
                 {details.map((item) => (
@@ -84,12 +84,12 @@ export function Faq() {
 export function Launch() {
     return (
         <section id="launch" className="section launch">
-            <h2 className="launch-title">Hear when Nova is made</h2>
+            <h2 className="launch-title">Be first to hear if Nova is made</h2>
             <p className="launch-body">
                 Nova is a concept and not on sale. Send your colour and size, and you will hear first if it goes into
                 production.
             </p>
-            <a className="tile launch-cta" href="#overview">
+            <a className="launch-cta" href="#overview">
                 Choose colour and size
                 <svg viewBox="0 0 20 20" aria-hidden="true" fill="none">
                     <path d="M4 10h11M11 5.5 15.5 10 11 14.5" />

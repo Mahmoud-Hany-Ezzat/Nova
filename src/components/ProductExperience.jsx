@@ -42,7 +42,7 @@ export function ProductExperience() {
     const trackRefs = useRef([]);
     const progressRef = useRef(0);
     const spinRef = useRef({ yaw: 0, pitch: 0, velocity: 0, dragging: false });
-    const focusRef = useRef(null); // the part view a tile asked for
+    const focusRef = useRef(null); // the part view a view button asked for
     const focusAtRef = useRef(0); // scroll progress when it asked
 
     // The accent belongs to the colorway, like a phone's theme colour: every
@@ -169,11 +169,14 @@ export function ProductExperience() {
         spin.velocity = Math.max(-14, Math.min(14, spin.velocity));
         spin.dragging = false;
     };
+    const nudge = (step) => {
+        spinRef.current.velocity += step * 4;
+    };
     const onKeyDown = (e) => {
         const step = { ArrowLeft: -KEY_TURN, ArrowRight: KEY_TURN }[e.key];
         if (!step) return;
         e.preventDefault();
-        spinRef.current.velocity += step * 4;
+        nudge(step);
     };
 
     const selectPart = (part) => {
@@ -186,19 +189,6 @@ export function ProductExperience() {
         focusAtRef.current = progressRef.current;
         spinRef.current.velocity = 0; // let any spin settle back to rest
         setActivePart(part.id);
-    };
-
-    // Tiles tilt toward the finger while pressed.
-    const tiltTile = (e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        e.currentTarget.style.setProperty("--tilt-x", `${(-y * 14).toFixed(1)}deg`);
-        e.currentTarget.style.setProperty("--tilt-y", `${(x * 14).toFixed(1)}deg`);
-    };
-    const untiltTile = (e) => {
-        e.currentTarget.style.removeProperty("--tilt-x");
-        e.currentTarget.style.removeProperty("--tilt-y");
     };
 
     const goTo = (index) => {
@@ -238,11 +228,7 @@ export function ProductExperience() {
                 </div>
 
                 <h1 className="cover-title">Nova</h1>
-                <p className="stage-hint" aria-hidden="true">
-                    Drag the shoe to turn it, or pick a part
-                </p>
-
-                <nav className="pivot" aria-label="Chapters">
+                <nav className="progress" aria-label="Chapters">
                     <ol>
                         {scenes.map((scene, i) => (
                             <li key={scene.id}>
@@ -259,21 +245,29 @@ export function ProductExperience() {
                     </ol>
                 </nav>
 
-                <div className="part-tiles" role="group" aria-label="Look closer at a part">
-                    {parts.map((part) => (
-                        <button
-                            key={part.id}
-                            type="button"
-                            className="tile part-tile"
-                            aria-pressed={activePart === part.id}
-                            onClick={() => selectPart(part)}
-                            onPointerDown={tiltTile}
-                            onPointerUp={untiltTile}
-                            onPointerLeave={untiltTile}
-                        >
-                            {part.label}
-                        </button>
-                    ))}
+                <div className="stage-controls">
+                    <button type="button" className="rotate" aria-label="Turn left" onClick={() => nudge(-KEY_TURN)}>
+                        <svg viewBox="0 0 20 20" aria-hidden="true" fill="none">
+                            <path d="M8 5.5 3.5 10 8 14.5M4 10h12.5" />
+                        </svg>
+                    </button>
+                    <div className="views" role="group" aria-label="Look closer at a part">
+                        {parts.map((part) => (
+                            <button
+                                key={part.id}
+                                type="button"
+                                aria-pressed={activePart === part.id}
+                                onClick={() => selectPart(part)}
+                            >
+                                {part.label}
+                            </button>
+                        ))}
+                    </div>
+                    <button type="button" className="rotate" aria-label="Turn right" onClick={() => nudge(KEY_TURN)}>
+                        <svg viewBox="0 0 20 20" aria-hidden="true" fill="none">
+                            <path d="M12 5.5 16.5 10 12 14.5M16 10H3.5" />
+                        </svg>
+                    </button>
                 </div>
             </div>
 

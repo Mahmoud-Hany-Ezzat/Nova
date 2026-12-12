@@ -11,15 +11,15 @@ Mode: Persuade. Audience: a shoe brand's product and e-commerce team judging Nov
 
 ## Direction contract
 
-THESIS: Nova as a metro screen: black ground, flat colour tiles, giant light lowercase cropped off the edge, and no chrome, so type and tiles are the interface. The live 3D shoe is the hero, and the tiles beside it are the doors into its parts. Refuses the white sports-brand PDP grid and the dark neon "premium" hero (no glow, no gradients, no glass).
+THESIS: Nova as a real product page. The live 3D shoe on a pale studio panel is a configurator; a white buy column beside it, one ink action, a sticky buy bar.
 
-OWN-WORLD: Pure black ground everywhere. White ink, set in Open Sans: Light for giant lowercase headlines that run off the right edge, Regular for body, Semibold only for small labels. Flat square-cornered tiles, dark grey at rest, with no borders, bevels, shadows or gradients. One accent colour owns every live state, and it belongs to the selected colorway, like a phone's theme accent: cyan for Sea Salt, magenta for Phantom, lime for Solar Orange. Selection floods a tile with the accent, with black text on it. Tiles tilt toward the pointer when pressed.
+OWN-WORLD: White page, near-black ink, and a pale warm studio panel behind the shoe whose tone follows the colorway. Barlow Condensed uppercase for headlines and figures, Barlow for body and labels. Pill actions and controls, 10px option cells, hairline rules. Every action and selected state is ink; the shoe and swatch chips are the only colour. No accent, gradients or glass; only the sticky bar and toast float.
 
-STORY: Visitor sees "nova" huge and cropped, the shoe large and live, and part tiles beside it. They tap "midsole" and the camera flies to the foam while the tile floods accent. They drag to spin, read upper, midsole and fit as they scroll, pick a colorway (and the accent changes everywhere) and a size, then tap "notify me at launch".
+STORY: Visitor sees the shoe live on the studio panel with the price and options beside it. They tap "Midsole" and the camera flies to the foam; they turn the shoe with the arrow buttons or by dragging, pick a colorway (the panel tone shifts) and a size, and tap "Notify me at launch". Scrolling through upper, midsole and fit, the sticky bar keeps the action in reach, and the page ends on a launch call to action.
 
-FIRST VIEWPORT: Left ~58%: black stage, giant lowercase "nova" cropped off the stage's right edge at the top, the shoe beneath it, draggable, and a row of four square part tiles (upper, midsole, heel, outsole) along the bottom. Right: the buy column on black: price, summary, three pressing tiles, size tile grid, and a full-width accent tile "notify me at launch" with an arrow, then concept specs.
+FIRST VIEWPORT: Left ~59%: the studio panel with "NOVA" in its top-left corner, chapter progress top-right, the live shoe centred, and turn buttons around a pill of part views (Upper, Midsole, Heel, Outsole) along the bottom. Right: price, summary, colour swatch cards, size grid, a full-width ink pill "Notify me at launch", and three quick specs.
 
-FORM: Metro Tiles (catalogue challenger digital-design-canon-metro-typographic-tiles, chosen by the user from round 2); seed:c93ecc323d46e555.
+FORM: Interactive 3D Configurator (ui-ux-pro-max landing pattern) in a studio product-shot world, chosen through ui-ux-pro-max and unslop at the user's request; replaces Metro Tiles (seed:c93ecc323d46e555).
 
 Signature interaction: part tiles fly the camera to that part of the shoe and flood with the accent; scrolling on releases the focus back to the chapter view. Drag spins the shoe with inertia. Motion grammar: camera flights, tile press tilt, accent cross-fade on colorway change; nothing else enters.
 

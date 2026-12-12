@@ -49,7 +49,7 @@ export const chapters = [
   {
     id: "midsole",
     title: "38 mm of foam under the heel",
-    body: "A nitrogen-infused foam compresses on landing and returns quickly. A 6 mm drop and a gentle rocker move you from heel to toe without extra effort.",
+    body: "A nitrogen-infused foam compresses on landing and returns quickly. A 6 mm drop and a gentle rocker roll you from heel to toe.",
     note: "Blown rubber covers only the heel and forefoot strike zones, which keeps the weight down.",
   },
   {
