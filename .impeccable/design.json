@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T14:09:00.519Z",
+  "title": "Design System: Nova",
+  "extensions": {
+    "colorMeta": {
+      "sleeve-tangerine": {
+        "role": "primary",
+        "displayName": "Tangerine Sleeve",
+        "canonical": "#fe5800",
+        "tonalRamp": [
+          "#401600",
+          "#662300",
+          "#8c3000",
+          "#b23e00",
+          "#d84b00",
+          "#fe5800",
+          "#fe9760",
+          "#ffd5bf"
+        ]
+      },
+      "sleeve-beige": {
+        "role": "primary",
+        "displayName": "Warm Beige Sleeve",
+        "canonical": "#f6d6b3",
+        "tonalRamp": [
+          "#3e362d",
+          "#625648",
+          "#877662",
+          "#ac967d",
+          "#d1b698",
+          "#f6d6b3",
+          "#f9e5cf",
+          "#fdf5ec"
+        ]
+      },
+      "sleeve-turquoise": {
+        "role": "primary",
+        "displayName": "Turquoise Sleeve",
+        "canonical": "#00c7c3",
+        "tonalRamp": [
+          "#003231",
+          "#00504e",
+          "#006d6b",
+          "#008b89",
+          "#00a9a6",
+          "#00c7c3",
+          "#60dcda",
+          "#bff1f0"
+        ]
+      },
+      "deep-brown-ink": {
+        "role": "neutral",
+        "displayName": "Deep Brown Ink",
+        "canonical": "#3a1f16",
+        "tonalRamp": [
+          "#0f0806",
+          "#170c09",
+          "#20110c",
+          "#29160f",
+          "#311a13",
+          "#3a1f16",
+          "#84736d",
+          "#cec7c5"
+        ]
+      },
+      "brown-ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Brown Ink",
+        "canonical": "#5a3426",
+        "tonalRamp": [
+          "#170d0a",
+          "#24150f",
+          "#321d15",
+          "#3f241b",
+          "#4d2c20",
+          "#5a3426",
+          "#988077",
+          "#d6ccc9"
+        ]
+      },
+      "label-off-white": {
+        "role": "neutral",
+        "displayName": "Label Off-White",
+        "canonical": "#fff8ee",
+        "tonalRamp": [
+          "#403e3c",
+          "#66635f",
+          "#8c8883",
+          "#b3aea7",
+          "#d9d3ca",
+          "#fff8ee",
+          "#fffbf4",
+          "#fffdfb"
+        ]
+      },
+      "label-muted": {
+        "role": "neutral",
+        "displayName": "Label Muted",
+        "canonical": "#7a5244",
+        "tonalRamp": [
+          "#1f1511",
+          "#31211b",
+          "#432d25",
+          "#553930",
+          "#68463a",
+          "#7a5244",
+          "#ac938a",
+          "#ded4d0"
+        ]
+      },
+      "cover-white": {
+        "role": "neutral",
+        "displayName": "Cover White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#404040",
+          "#666666",
+          "#8c8c8c",
+          "#b3b3b3",
+          "#d9d9d9",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "error-red": {
+        "role": "neutral",
+        "displayName": "Error Red",
+        "canonical": "#a3241b",
+        "tonalRamp": [
+          "#290907",
+          "#410e0b",
+          "#5a140f",
+          "#721913",
+          "#8b1f17",
+          "#a3241b",
+          "#c57670",
+          "#e8c8c6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The product name on the cover only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Chapter titles, uppercase."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tracklists, navigation, legends, spec terms, the primary button."
+      }
+    },
+    "shadows": [
+      {
+        "name": "toast-float",
+        "value": "0 16px 32px -18px rgba(58, 31, 22, 0.6)",
+        "purpose": "The transient toast only; everything else is flat."
+      }
+    ],
+    "motion": [
+      {
+        "name": "pressing-fade",
+        "value": "0.7s cubic-bezier(0.33, 1, 0.68, 1)",
+        "purpose": "Ground and logotype colour cross-fade when the pressing changes."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Track row and control state changes."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stacked",
+        "value": "899px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single filled action: Notify me at launch.",
+      "html": "<button class=\"ds-btn-primary\">Notify me at launch</button>",
+      "css": ".ds-btn-primary{width:100%;height:58px;border:0;border-radius:999px;background:#3a1f16;color:#fff8ee;font:700 17px/1 'Barlow Semi Condensed',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background-color .2s,transform .12s}.ds-btn-primary:hover{background:#57301f}.ds-btn-primary:active{transform:scale(.985)}.ds-btn-primary:focus-visible{outline:3px solid #3a1f16;outline-offset:3px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary pill, as in the navigation.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">Notify me</a>",
+      "css": ".ds-btn-outline{display:inline-block;padding:9px 20px;border:2px solid #3a1f16;border-radius:999px;color:#3a1f16;background:transparent;font:700 14px/1 'Barlow Semi Condensed',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:background-color .2s,color .2s}.ds-btn-outline:hover{background:#3a1f16;color:#fff8ee}.ds-btn-outline:focus-visible{outline:3px solid #3a1f16;outline-offset:3px}"
+    },
+    {
+      "name": "Option Pill",
+      "kind": "chip",
+      "refersTo": "option-pill",
+      "description": "Pressing and size choices; selected fills brown.",
+      "html": "<div class=\"ds-pills\"><button class=\"ds-pill ds-pill-on\">Sea Salt</button><button class=\"ds-pill\">Phantom</button><button class=\"ds-pill\">9.5</button></div>",
+      "css": ".ds-pills{display:flex;gap:8px;padding:16px;background:#fff8ee}.ds-pill{height:44px;padding:0 16px;border:2px solid rgba(58,31,22,.28);border-radius:999px;background:transparent;color:#3a1f16;font:600 15px/1 'Barlow Semi Condensed',system-ui,sans-serif;cursor:pointer;transition:border-color .15s,background-color .15s,color .15s}.ds-pill:hover{border-color:#3a1f16}.ds-pill-on{background:#3a1f16;border-color:#3a1f16;color:#fff8ee}.ds-pill:focus-visible{outline:3px solid #3a1f16;outline-offset:2px}"
+    },
+    {
+      "name": "Label Card",
+      "kind": "card",
+      "refersTo": "label-card",
+      "description": "The printed label: buy box and spec sheet.",
+      "html": "<div class=\"ds-card\"><p class=\"ds-price\">$180</p><p class=\"ds-note\">Concept price for a road running shoe</p></div>",
+      "css": ".ds-card{background:#fff8ee;color:#3a1f16;border-radius:24px;padding:32px;max-width:360px}.ds-price{margin:0;font:400 44px/1 'Bagel Fat One',system-ui,sans-serif}.ds-note{margin:8px 0 0;font:400 15px/1.4 'Barlow Semi Condensed',system-ui,sans-serif;color:#7a5244}"
+    },
+    {
+      "name": "Tracklist",
+      "kind": "nav",
+      "refersTo": "track-row-playing",
+      "description": "Chapters as a sleeve tracklist; the playing row is the only filled one.",
+      "html": "<ol class=\"ds-tracks\"><li><button aria-current=\"true\"><span>01</span>Nova</button></li><li><button><span>02</span>The upper</button></li><li><button><span>03</span>The midsole</button></li></ol>",
+      "css": ".ds-tracks{list-style:none;margin:0;padding:20px;display:grid;gap:2px;background:#fe5800}.ds-tracks button{display:flex;gap:14px;padding:6px 14px 6px 10px;border:0;border-radius:999px;background:transparent;color:#3a1f16;font:600 15px/1 'Barlow Semi Condensed',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background-color .25s,color .25s}.ds-tracks button:hover{background:rgba(255,248,238,.45)}.ds-tracks button[aria-current]{background:#3a1f16;color:#fff8ee}.ds-tracks span{font-weight:500}"
+    },
+    {
+      "name": "Sleeve Navigation",
+      "kind": "nav",
+      "refersTo": "button-outline",
+      "description": "Sticky bar in the sleeve colour with a brown rule.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-mark\">nova</span><nav><a href=\"#\">Specs</a><a href=\"#\">Details</a></nav></header>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:32px;height:64px;padding:0 24px;background:#fe5800;border-bottom:2px solid #3a1f16;color:#3a1f16}.ds-mark{font:400 28px/1 'Bagel Fat One',system-ui,sans-serif}.ds-nav nav{display:flex;gap:24px}.ds-nav a{color:#3a1f16;text-decoration:none;font:600 14px/1 'Barlow Semi Condensed',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:4px 0;border-bottom:2px solid transparent}.ds-nav a:hover{border-bottom-color:#3a1f16}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Pop Single",
+    "overview": "Nova is presented like a 1960s French pop single. Each colorway is a pressing with its own flat, saturated sleeve colour, and the 3D shoe is the cover star: large, cropped by the edge of the stage, and set against the colour with nothing between them. The fat, rounded logotype sits huge on the cover, the chapters are the tracklist, and the buy panel is the off-white printed label.\n\nOne colour owns the entire page at a time and belongs to the selected pressing. Switching colorway cross-fades the whole ground, every page region at once, along with the shoe's own tint. Everything else is deep brown ink and off-white. The density is a record sleeve's: a few large things, set confidently, with plenty of flat colour between them.",
+    "keyCharacteristics": [
+      "One flat sleeve colour per pressing, covering the whole page and cross-fading on change",
+      "A fine, warm paper grain over every region, as if offset-printed on matte stock",
+      "A fat rounded logotype for the name and section titles only",
+      "Narrow grotesque caps for tracklists, labels and specs; sentence case for reading",
+      "Rounded pills for every control; off-white rounded label cards for dense content"
+    ],
+    "rules": [
+      {
+        "name": "The One Sleeve Rule",
+        "body": "The page has exactly one ground colour at a time, set by the selected pressing through `html[data-colorway]`. Nothing else on the page is a saturated colour except the shoe.",
+        "section": "colors"
+      },
+      {
+        "name": "The Legible Pressing Rule",
+        "body": "Every ground must keep deep brown ink at 4.5:1 or better, and every logotype colour at 3:1 or better as large text. That is why the logotype is white on tangerine and brown on beige and turquoise. A new pressing chooses its ground against this rule before anything else.",
+        "section": "colors"
+      },
+      {
+        "name": "The Logotype Is Rare Rule",
+        "body": "Bagel Fat One sets the name, the price and section titles. It never sets a sentence, a button or a label.",
+        "section": "typography"
+      },
+      {
+        "name": "The Printed Surface Rule",
+        "body": "Interface parts are printed on the sleeve, not lifted off it. Add a shadow only to something that genuinely floats above the page, like a toast.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do give each new colorway its own flat sleeve colour, and check it against the Legible Pressing Rule before using it.",
+      "Do keep all reading text in deep brown ink, at 17px or larger.",
+      "Do use the pill for every control and the 24px label card for every dense block.",
+      "Do keep motion to the camera's chase, the spin, and the pressing cross-fade; respect prefers-reduced-motion by removing the fades and smooth scrolling."
+    ],
+    "donts": [
+      "Don't add a second saturated colour to a page; only the shoe may carry one.",
+      "Don't set Bagel Fat One below headline size or use it for running text, buttons or labels.",
+      "Don't put labels or kickers above headings; the heading speaks for itself.",
+      "Don't add shadows to cards or pills; they are printed on the sleeve."
+    ]
+  }
+}

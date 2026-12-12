@@ -43,20 +43,17 @@ export const quickSpecs = [
 export const chapters = [
   {
     id: "upper",
-    index: "01",
     title: "A knit upper zoned for stretch",
     body: "The knit is tighter over the midfoot to hold you in place and opens up across the toes, where feet swell late in a run. There are no stitched overlays to rub.",
   },
   {
     id: "midsole",
-    index: "02",
     title: "38 mm of foam under the heel",
     body: "A nitrogen-infused foam compresses on landing and returns quickly. A 6 mm drop and a gentle rocker move you from heel to toe without extra effort.",
     note: "Blown rubber covers only the heel and forefoot strike zones, which keeps the weight down.",
   },
   {
     id: "fit",
-    index: "03",
     title: "True to size, standard width",
     body: "A padded heel collar and a gusseted tongue keep the fit steady over 30 km. If you are between sizes, go half a size up.",
   },
