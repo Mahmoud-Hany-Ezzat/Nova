@@ -8,7 +8,7 @@ const { damp } = THREE.MathUtils;
 const smoothstep = (t) => t * t * (3 - 2 * t);
 const CHASE = 3.2;
 
-export function CameraRig({ progressRef, keyLightRef, rimLightRef, distanceScale = 1 }) {
+export function CameraRig({ progressRef, focusRef, keyLightRef, rimLightRef, distanceScale = 1 }) {
     const targetPos = useRef(new THREE.Vector3());
     const targetLookAt = useRef(new THREE.Vector3());
     const lookAt = useRef(new THREE.Vector3(0, 0.2, 0));
@@ -19,21 +19,27 @@ export function CameraRig({ progressRef, keyLightRef, rimLightRef, distanceScale
     useFrame(({ camera, clock }, delta) => {
         const progress = progressRef.current ?? 0;
         const { a, b, t } = getSceneSegment(progress);
-        const e = smoothstep(t);
+        // A part tile overrides the scroll view: both ends of the segment
+        // become that part's view, so the same chase flies the camera there.
+        const part = focusRef?.current;
+        const view = (s) => part ?? s;
+        const e = part ? 0 : smoothstep(t);
         const mix = (from, to) => lerp(from, to, e);
+        const va = view(a);
+        const vb = view(b);
 
         targetLookAt.current.set(
-            mix(a.camera.target[0], b.camera.target[0]),
-            mix(a.camera.target[1], b.camera.target[1]),
-            mix(a.camera.target[2], b.camera.target[2]),
+            mix(va.camera.target[0], vb.camera.target[0]),
+            mix(va.camera.target[1], vb.camera.target[1]),
+            mix(va.camera.target[2], vb.camera.target[2]),
         );
         // Scale the distance from the look-at point (not the raw position) so
         // narrow viewports pull back without shifting the framing.
         offset.current
             .set(
-                mix(a.camera.position[0], b.camera.position[0]),
-                mix(a.camera.position[1], b.camera.position[1]),
-                mix(a.camera.position[2], b.camera.position[2]),
+                mix(va.camera.position[0], vb.camera.position[0]),
+                mix(va.camera.position[1], vb.camera.position[1]),
+                mix(va.camera.position[2], vb.camera.position[2]),
             )
             .sub(targetLookAt.current)
             .multiplyScalar(distanceScale);
@@ -58,7 +64,7 @@ export function CameraRig({ progressRef, keyLightRef, rimLightRef, distanceScale
         roll.current = damp(roll.current, THREE.MathUtils.clamp(velocity * -2.5, -0.08, 0.08), 4.5, delta);
         camera.rotateZ(roll.current);
 
-        camera.fov = damp(camera.fov, mix(a.fov, b.fov), CHASE, delta);
+        camera.fov = damp(camera.fov, mix(va.fov, vb.fov), CHASE, delta);
         camera.updateProjectionMatrix();
 
         if (keyLightRef.current) {
