@@ -1,14 +1,20 @@
 import "./globals.css";
 import { preload } from "react-dom";
-import { Open_Sans } from "next/font/google";
+import { Barlow, Barlow_Condensed } from "next/font/google";
 
-// A humanist sans in the metro tradition: Light for the giant lowercase
-// headlines, Regular for reading, Semibold for small labels. Self-hosted at
-// build time by next/font.
-const metroFont = Open_Sans({
-  weight: ["300", "400", "600"],
+// Barlow Condensed for headlines and Barlow for reading: a sports pairing
+// drawn from highway signage. Self-hosted at build time by next/font.
+const displayFont = Barlow_Condensed({
+  weight: ["500", "600"],
   subsets: ["latin"],
-  variable: "--font-metro",
+  variable: "--font-display",
+  fallback: ["system-ui", "sans-serif"],
+});
+
+const textFont = Barlow({
+  weight: ["400", "500", "600"],
+  subsets: ["latin"],
+  variable: "--font-text",
   fallback: ["system-ui", "sans-serif"],
 });
 
@@ -61,7 +67,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#000000",
+  themeColor: "#f4f2ee",
 };
 
 const jsonLd = {
@@ -82,7 +88,7 @@ export default function RootLayout({ children }) {
   preload("/draco/draco_decoder.wasm", fetchPreload);
 
   return (
-    <html lang="en" className={metroFont.variable}>
+    <html lang="en" className={`${displayFont.variable} ${textFont.variable}`}>
       {/* Browser extensions often inject attributes into <body> before hydration. */}
       <body suppressHydrationWarning>
         <script
