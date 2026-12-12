@@ -19,7 +19,7 @@ export function Specs() {
                 <h2 className="section-title">Specifications</h2>
                 <p className="section-lede">Measured on a US Men&apos;s 9. Figures describe the concept.</p>
             </header>
-            <div className="sign spec-sign">
+            <div className="spec-panel">
                 <dl className="spec-table">
                     {specs.map(([term, value]) => (
                         <div key={term}>
@@ -38,7 +38,7 @@ export function Details() {
         <section id="details" className="section details">
             <header className="section-head">
                 <h2 className="section-title">Details</h2>
-                <p className="section-lede">Studio photography of the Nova sample.</p>
+                <p className="section-lede">Four views of the concept.</p>
             </header>
             <div className="detail-grid">
                 {details.map((item) => (
@@ -50,7 +50,7 @@ export function Details() {
                             fill
                             sizes={item.wide ? "(max-width: 760px) 100vw, 60vw" : "(max-width: 760px) 100vw, 40vw"}
                         />
-                        <figcaption className="plate detail-plate">{item.caption}</figcaption>
+                        <figcaption className="detail-caption">{item.caption}</figcaption>
                     </figure>
                 ))}
             </div>
@@ -77,6 +77,24 @@ export function Faq() {
                     </details>
                 ))}
             </div>
+        </section>
+    );
+}
+
+export function Launch() {
+    return (
+        <section id="launch" className="section launch">
+            <h2 className="launch-title">Be first to hear if Nova is made</h2>
+            <p className="launch-body">
+                Nova is a concept and not on sale. Send your colour and size, and you will hear first if it goes into
+                production.
+            </p>
+            <a className="launch-cta" href="#overview">
+                Choose colour and size
+                <svg viewBox="0 0 20 20" aria-hidden="true" fill="none">
+                    <path d="M4 10h11M11 5.5 15.5 10 11 14.5" />
+                </svg>
+            </a>
         </section>
     );
 }

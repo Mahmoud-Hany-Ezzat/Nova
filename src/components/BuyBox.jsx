@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { colorways, product, quickSpecs, sizes } from "../product";
 
 const CONTACT = "hello@nova-concept.dev";
@@ -9,6 +9,31 @@ export function BuyBox({ colorway, onColorwayChange }) {
     const [size, setSize] = useState(null);
     const [error, setError] = useState(false);
     const [notice, setNotice] = useState(false);
+    const [barVisible, setBarVisible] = useState(false);
+    const ctaRef = useRef(null);
+    const sizeRef = useRef(null);
+
+    // The sticky bar shows only once the main button has scrolled away above.
+    useEffect(() => {
+        const cta = ctaRef.current;
+        if (!cta) return undefined;
+        let frame = 0;
+        const check = () => {
+            frame = 0;
+            setBarVisible(cta.getBoundingClientRect().bottom < 0);
+        };
+        const onScroll = () => {
+            if (!frame) frame = requestAnimationFrame(check);
+        };
+        check();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+        return () => {
+            cancelAnimationFrame(frame);
+            window.removeEventListener("scroll", onScroll);
+            window.removeEventListener("resize", onScroll);
+        };
+    }, []);
 
     useEffect(() => {
         if (!notice) return undefined;
@@ -19,6 +44,8 @@ export function BuyBox({ colorway, onColorwayChange }) {
     const requestUpdates = () => {
         if (!size) {
             setError(true);
+            sizeRef.current?.scrollIntoView({ block: "center" });
+            sizeRef.current?.querySelector("input")?.focus({ preventScroll: true });
             return;
         }
         const subject = encodeURIComponent(`Nova ${colorway.name}, US M ${size}: launch updates`);
@@ -30,8 +57,7 @@ export function BuyBox({ colorway, onColorwayChange }) {
     };
 
     return (
-        <div className="buy sign">
-            <h1 className="buy-title">{product.name}</h1>
+        <div className="buy">
             <p className="buy-meta">
                 <span className="buy-price">{product.price}</span>
                 <span>Concept price for a {product.category.toLowerCase()} shoe</span>
@@ -44,7 +70,7 @@ export function BuyBox({ colorway, onColorwayChange }) {
                 </legend>
                 <div className="swatches">
                     {colorways.map((item) => (
-                        <label key={item.id} className="swatch" title={item.name}>
+                        <label key={item.id} className="swatch">
                             <input
                                 type="radio"
                                 name="colorway"
@@ -53,14 +79,16 @@ export function BuyBox({ colorway, onColorwayChange }) {
                                 checked={item.id === colorway.id}
                                 onChange={() => onColorwayChange(item)}
                             />
-                            <span style={{ background: item.swatch }} aria-hidden="true" />
-                            <span className="sr-only">{item.name}</span>
+                            <span className="swatch-tile">
+                                <span className="swatch-chip" style={{ background: item.swatch }} aria-hidden="true" />
+                                {item.name}
+                            </span>
                         </label>
                     ))}
                 </div>
             </fieldset>
 
-            <fieldset className="option" aria-describedby={error ? "size-error" : undefined}>
+            <fieldset className="option" ref={sizeRef} aria-describedby={error ? "size-error" : undefined}>
                 <legend>
                     Size <span className="option-value">US Men&apos;s</span>
                 </legend>
@@ -88,8 +116,11 @@ export function BuyBox({ colorway, onColorwayChange }) {
                 )}
             </fieldset>
 
-            <button type="button" className="buy-cta" onClick={requestUpdates}>
+            <button type="button" className="buy-cta" ref={ctaRef} onClick={requestUpdates}>
                 Notify me at launch
+                <svg viewBox="0 0 20 20" aria-hidden="true" fill="none">
+                    <path d="M4 10h11M11 5.5 15.5 10 11 14.5" />
+                </svg>
             </button>
             <p className="buy-fine">Opens an email draft. Nothing is charged; Nova is not on sale.</p>
 
@@ -102,8 +133,22 @@ export function BuyBox({ colorway, onColorwayChange }) {
                 ))}
             </dl>
 
+            <div className="buy-bar" data-visible={barVisible} aria-hidden={!barVisible} inert={!barVisible}>
+                <div className="buy-bar-item">
+                    <span className="buy-bar-name">Nova</span>
+                    <span className="buy-bar-meta">
+                        {colorway.name}
+                        {size ? `, US M ${size}` : ""}
+                    </span>
+                </div>
+                <span className="buy-bar-price">{product.price}</span>
+                <button type="button" className="buy-bar-cta" onClick={requestUpdates}>
+                    Notify me
+                </button>
+            </div>
+
             {notice && (
-                <div className="toast sign" role="status">
+                <div className="toast" role="status">
                     <span>
                         <strong>Email draft opened.</strong> Check your mail app and press send.
                     </span>

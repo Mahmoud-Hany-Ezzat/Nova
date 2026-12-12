@@ -1,7 +1,7 @@
 export function Footer() {
     return (
         <footer className="site-footer">
-            <span className="footer-brand">nova</span>
+            <span className="footer-brand">Nova</span>
             <p className="footer-note">
                 Nova is an independent design concept and is not affiliated with, endorsed by, or produced by
                 New Balance Athletics, Inc. New Balance and associated marks are trademarks of their respective

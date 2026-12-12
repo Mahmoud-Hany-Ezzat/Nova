@@ -11,16 +11,16 @@ Mode: Persuade. Audience: a shoe brand's product and e-commerce team judging Nov
 
 ## Direction contract
 
-THESIS: The page is a race course. The shoe runs the route; each chapter is a km marker it passes, and the camera stops at the part of the shoe that marker is about. Refuses the white sports-brand PDP grid and the dark neon "premium" hero.
+THESIS: Nova as a real product page. The live 3D shoe on a pale studio panel is a configurator; a white buy column beside it, one ink action, a sticky buy bar.
 
-OWN-WORLD: Asphalt ground (warm grey-black, fine aggregate grain) owns every region. Thermoplastic paint white for type and rules; one dashed paint-yellow centreline as structure. Signal orange only on the active marker and the primary action. Reflective white sign panels with an inset border stripe and sign-corner radius carry the buy box and the spec sheet. Type: Overpass (Highway Gothic lineage) for everything, tabular figures for distances and specs. Square km-marker plates are the repeated unit.
+OWN-WORLD: White page, near-black ink, and a pale warm studio panel behind the shoe whose tone follows the colorway. Barlow Condensed uppercase for headlines and figures, Barlow for body and labels. Pill actions and controls, 10px option cells, hairline rules. Every action and selected state is ink; the shoe and swatch chips are the only colour. No accent, gradients or glass; only the sticky bar and toast float.
 
-STORY: Visitor sees the shoe on the road and the buy box at once, understands it is a concept trainer at $180, runs the course (Start, KM 14, KM 28, Finish) and watches the camera explain upper, midsole and fit, then picks colorway and size and asks for launch news.
+STORY: Visitor sees the shoe live on the studio panel with the price and options beside it. They tap "Midsole" and the camera flies to the foam; they turn the shoe with the arrow buttons or by dragging, pick a colorway (the panel tone shifts) and a size, and tap "Notify me at launch". Scrolling through upper, midsole and fit, the sticky bar keeps the action in reach, and the page ends on a launch call to action.
 
-FIRST VIEWPORT: Left ~58%: full-bleed asphalt stage, 3D shoe on a real road plane with a painted course line beneath it, fog into distance; bottom-left a course map (curved route SVG drawn to current progress, four marker dots as buttons). Right: white sign-panel buy box: "Nova" in Overpass 900, price, one-line summary, colorway swatches, size grid, orange "Notify me at launch" full-width at the panel foot, concept specs row.
+FIRST VIEWPORT: Left ~59%: the studio panel with "NOVA" in its top-left corner, chapter progress top-right, the live shoe centred, and turn buttons around a pill of part views (Upper, Midsole, Heel, Outsole) along the bottom. Right: price, summary, colour swatch cards, size grid, a full-width ink pill "Notify me at launch", and three quick specs.
 
-FORM: Race Course Wayfinding, position 5 of my grounded list (assigned by roll); seed: 626494ea0170ee92. Raises: orange reserved for active only (from Raku); identical marker plates as the page ruler (from VU meter); passed markers get a split tick state (from Spy Dossier).
+FORM: Interactive 3D Configurator (ui-ux-pro-max landing pattern) in a studio product-shot world, chosen through ui-ux-pro-max and unslop at the user's request; replaces Metro Tiles (seed:c93ecc323d46e555).
 
-Signature interaction: scrolling draws the route on the course map and moves the runner dot; marker plates go orange when active and gain a tick once passed. Motion grammar: scroll-scrubbed route draw plus camera chase; colorway tint fade; nothing else enters.
+Signature interaction: part views fly the camera to that part of the shoe; scrolling on hands the camera back to the chapter view. Drag, the turn buttons and the arrow keys spin the shoe with inertia. Motion grammar: camera flights, the studio panel tone fading with the colorway, the sticky bar sliding up; nothing else enters.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

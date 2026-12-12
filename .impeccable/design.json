@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T14:36:07.234Z",
+  "title": "Design System: Nova",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#404040",
+          "#666666",
+          "#8c8c8c",
+          "#b3b3b3",
+          "#d9d9d9",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "studio-sea-salt": {
+        "role": "neutral",
+        "displayName": "Studio, Sea Salt",
+        "canonical": "#eeece7",
+        "tonalRamp": [
+          "#3c3b3a",
+          "#5f5e5c",
+          "#83827f",
+          "#a7a5a2",
+          "#cac9c4",
+          "#eeece7",
+          "#f5f4f1",
+          "#fbfaf9"
+        ]
+      },
+      "studio-phantom": {
+        "role": "neutral",
+        "displayName": "Studio, Phantom",
+        "canonical": "#e3e2df",
+        "tonalRamp": [
+          "#393938",
+          "#5b5a59",
+          "#7d7c7b",
+          "#9f9e9c",
+          "#c1c0be",
+          "#e3e2df",
+          "#eeeeec",
+          "#f8f8f7"
+        ]
+      },
+      "studio-solar": {
+        "role": "neutral",
+        "displayName": "Studio, Solar",
+        "canonical": "#f2e7dd",
+        "tonalRamp": [
+          "#3d3a37",
+          "#615c58",
+          "#857f7a",
+          "#a9a29b",
+          "#cec4bc",
+          "#f2e7dd",
+          "#f7f1eb",
+          "#fcf9f7"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "#141210",
+        "tonalRamp": [
+          "#050504",
+          "#080706",
+          "#0b0a09",
+          "#0e0d0b",
+          "#110f0e",
+          "#141210",
+          "#727170",
+          "#c4c4c3"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#57534e",
+        "tonalRamp": [
+          "#161514",
+          "#23211f",
+          "#302e2b",
+          "#3d3a37",
+          "#4a4742",
+          "#57534e",
+          "#9a9895",
+          "#d5d4d3"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#dedbd5",
+        "tonalRamp": [
+          "#383735",
+          "#595855",
+          "#7a7875",
+          "#9b9995",
+          "#bdbab5",
+          "#dedbd5",
+          "#ebe9e6",
+          "#f7f6f5"
+        ]
+      },
+      "fill": {
+        "role": "neutral",
+        "displayName": "Fill",
+        "canonical": "#f4f2ee",
+        "tonalRamp": [
+          "#3d3d3c",
+          "#62615f",
+          "#868583",
+          "#aba9a7",
+          "#cfceca",
+          "#f4f2ee",
+          "#f8f7f5",
+          "#fcfcfb"
+        ]
+      },
+      "error": {
+        "role": "neutral",
+        "displayName": "Error",
+        "canonical": "#b42318",
+        "tonalRamp": [
+          "#2d0906",
+          "#480e0a",
+          "#63130d",
+          "#7e1911",
+          "#991e14",
+          "#b42318",
+          "#d27b74",
+          "#ecc8c5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles and the launch headline, uppercase."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Chapter titles, uppercase."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Price and quick specs."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Legends, controls and captions."
+      }
+    },
+    "shadows": [
+      {
+        "name": "float",
+        "value": "0 12px 32px -12px rgba(20, 18, 16, 0.45)",
+        "purpose": "The sticky buy bar and toast only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "studio-fade",
+        "value": "0.6s cubic-bezier(0.33, 1, 0.68, 1)",
+        "purpose": "The studio panel changes tone with the colorway."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Control states and the sticky bar sliding in."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stacked",
+        "value": "899px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "primary-button",
+      "description": "The ink pill: Notify me at launch.",
+      "html": "<button class=\"ds-btn-primary\">Notify me at launch</button>",
+      "css": ".ds-btn-primary{width:100%;height:56px;border:0;border-radius:999px;background:#141210;color:#fff;font:500 17px/1 Barlow,system-ui,sans-serif;cursor:pointer;transition:background-color .2s,transform .12s}.ds-btn-primary:hover{background:#37322d}.ds-btn-primary:active{transform:scale(.985)}.ds-btn-primary:focus-visible{outline:2px solid #141210;outline-offset:3px}"
+    },
+    {
+      "name": "Part Views",
+      "kind": "chip",
+      "refersTo": "option-selected",
+      "description": "Pill control on the studio panel; the active part fills with ink.",
+      "html": "<div style=\"padding:16px;background:#eeece7\"><div class=\"ds-views\"><button aria-pressed=\"false\">Upper</button><button aria-pressed=\"true\">Midsole</button><button aria-pressed=\"false\">Heel</button><button aria-pressed=\"false\">Outsole</button></div></div>",
+      "css": ".ds-views{display:inline-flex;padding:4px;border:1px solid #dedbd5;border-radius:999px;background:#fff}.ds-views button{height:34px;padding:0 16px;border:0;border-radius:999px;background:none;color:#57534e;font:500 14px/1 Barlow,system-ui,sans-serif;cursor:pointer}.ds-views button[aria-pressed=true]{background:#141210;color:#fff}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Studio Shot",
+    "overview": "A 3D configurator on a pale studio panel beside a white buy column. Ink actions, Barlow Condensed headlines, and the shoe as the only colour.",
+    "keyCharacteristics": [
+      "One flat sleeve colour per pressing, covering the whole page and cross-fading on change",
+      "A fine, warm paper grain over every region, as if offset-printed on matte stock",
+      "A fat rounded logotype for the name and section titles only",
+      "Narrow grotesque caps for tracklists, labels and specs; sentence case for reading",
+      "Rounded pills for every control; off-white rounded label cards for dense content"
+    ],
+    "rules": [
+      {
+        "name": "The One Sleeve Rule",
+        "body": "The page has exactly one ground colour at a time, set by the selected pressing through `html[data-colorway]`. Nothing else on the page is a saturated colour except the shoe.",
+        "section": "colors"
+      },
+      {
+        "name": "The Legible Pressing Rule",
+        "body": "Every ground must keep deep brown ink at 4.5:1 or better, and every logotype colour at 3:1 or better as large text. That is why the logotype is white on tangerine and brown on beige and turquoise. A new pressing chooses its ground against this rule before anything else.",
+        "section": "colors"
+      },
+      {
+        "name": "The Logotype Is Rare Rule",
+        "body": "Bagel Fat One sets the name, the price and section titles. It never sets a sentence, a button or a label.",
+        "section": "typography"
+      },
+      {
+        "name": "The Printed Surface Rule",
+        "body": "Interface parts are printed on the sleeve, not lifted off it. Add a shadow only to something that genuinely floats above the page, like a toast.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do give each new colorway its own flat sleeve colour, and check it against the Legible Pressing Rule before using it.",
+      "Do keep all reading text in deep brown ink, at 17px or larger.",
+      "Do use the pill for every control and the 24px label card for every dense block.",
+      "Do keep motion to the camera's chase, the spin, and the pressing cross-fade; respect prefers-reduced-motion by removing the fades and smooth scrolling."
+    ],
+    "donts": [
+      "Don't add a second saturated colour to a page; only the shoe may carry one.",
+      "Don't set Bagel Fat One below headline size or use it for running text, buttons or labels.",
+      "Don't put labels or kickers above headings; the heading speaks for itself.",
+      "Don't add shadows to cards or pills; they are printed on the sleeve."
+    ]
+  }
+}

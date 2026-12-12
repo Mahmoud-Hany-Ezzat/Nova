@@ -1,19 +1,27 @@
 import "./globals.css";
 import { preload } from "react-dom";
-import { Overpass } from "next/font/google";
+import { Barlow, Barlow_Condensed } from "next/font/google";
 
-// Overpass descends from Highway Gothic, the lettering on road signs, which
-// is the world this page is built on. Self-hosted at build time by next/font.
-const signFont = Overpass({
+// Barlow Condensed for headlines and Barlow for reading: a sports pairing
+// drawn from highway signage. Self-hosted at build time by next/font.
+const displayFont = Barlow_Condensed({
+  weight: ["500", "600"],
   subsets: ["latin"],
-  variable: "--font-sign",
+  variable: "--font-display",
+  fallback: ["system-ui", "sans-serif"],
+});
+
+const textFont = Barlow({
+  weight: ["400", "500", "600"],
+  subsets: ["latin"],
+  variable: "--font-text",
   fallback: ["system-ui", "sans-serif"],
 });
 
 const SITE_URL = "https://nova-woad-gamma.vercel.app";
-const TITLE = "Nova — New Balance | Made for what’s next";
+const TITLE = "Nova: a concept road-running shoe in 3D";
 const DESCRIPTION =
-  "Meet Nova. A new expression of performance, built for the long way forward.";
+  "Nova is a concept daily trainer with 38 mm of nitrogen-infused foam, a 6 mm drop and a zoned knit upper. Turn the 3D model, pick a colorway and size, and ask for launch news.";
 const OG_IMAGE = {
   url: "/og-image.jpg",
   width: 1200,
@@ -44,22 +52,22 @@ export const metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "Nova — New Balance",
+    siteName: "Nova concept",
     locale: "en_US",
-    title: "Nova — New Balance",
-    description: "A new expression of performance.",
+    title: "Nova, a concept running shoe",
+    description: "A concept daily trainer: 38 mm of foam, a 6 mm drop and a zoned knit upper, shown as a live 3D model.",
     images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nova — New Balance",
-    description: "A new expression of performance.",
+    title: "Nova, a concept running shoe",
+    description: "A concept daily trainer: 38 mm of foam, a 6 mm drop and a zoned knit upper, shown as a live 3D model.",
     images: [OG_IMAGE],
   },
 };
 
 export const viewport = {
-  themeColor: "#262724",
+  themeColor: "#f4f2ee",
 };
 
 const jsonLd = {
@@ -67,7 +75,7 @@ const jsonLd = {
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
   url: `${SITE_URL}/`,
-  name: "Nova — New Balance",
+  name: "Nova concept",
   inLanguage: "en",
 };
 
@@ -80,7 +88,7 @@ export default function RootLayout({ children }) {
   preload("/draco/draco_decoder.wasm", fetchPreload);
 
   return (
-    <html lang="en" className={signFont.variable}>
+    <html lang="en" className={`${displayFont.variable} ${textFont.variable}`}>
       {/* Browser extensions often inject attributes into <body> before hydration. */}
       <body suppressHydrationWarning>
         <script
