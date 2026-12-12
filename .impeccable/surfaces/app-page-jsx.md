@@ -21,6 +21,6 @@ FIRST VIEWPORT: Left ~59%: the studio panel with "NOVA" in its top-left corner, 
 
 FORM: Interactive 3D Configurator (ui-ux-pro-max landing pattern) in a studio product-shot world, chosen through ui-ux-pro-max and unslop at the user's request; replaces Metro Tiles (seed:c93ecc323d46e555).
 
-Signature interaction: part tiles fly the camera to that part of the shoe and flood with the accent; scrolling on releases the focus back to the chapter view. Drag spins the shoe with inertia. Motion grammar: camera flights, tile press tilt, accent cross-fade on colorway change; nothing else enters.
+Signature interaction: part views fly the camera to that part of the shoe; scrolling on hands the camera back to the chapter view. Drag, the turn buttons and the arrow keys spin the shoe with inertia. Motion grammar: camera flights, the studio panel tone fading with the colorway, the sticky bar sliding up; nothing else enters.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
