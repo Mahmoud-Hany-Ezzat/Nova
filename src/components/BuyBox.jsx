@@ -30,8 +30,7 @@ export function BuyBox({ colorway, onColorwayChange }) {
     };
 
     return (
-        <div className="buy sign">
-            <h1 className="buy-title">{product.name}</h1>
+        <div className="buy label-card">
             <p className="buy-meta">
                 <span className="buy-price">{product.price}</span>
                 <span>Concept price for a {product.category.toLowerCase()} shoe</span>
@@ -39,12 +38,10 @@ export function BuyBox({ colorway, onColorwayChange }) {
             <p className="buy-summary">{product.summary}</p>
 
             <fieldset className="option">
-                <legend>
-                    Colour <span className="option-value">{colorway.name}</span>
-                </legend>
+                <legend>Pressing</legend>
                 <div className="swatches">
                     {colorways.map((item) => (
-                        <label key={item.id} className="swatch" title={item.name}>
+                        <label key={item.id} className="swatch">
                             <input
                                 type="radio"
                                 name="colorway"
@@ -53,8 +50,10 @@ export function BuyBox({ colorway, onColorwayChange }) {
                                 checked={item.id === colorway.id}
                                 onChange={() => onColorwayChange(item)}
                             />
-                            <span style={{ background: item.swatch }} aria-hidden="true" />
-                            <span className="sr-only">{item.name}</span>
+                            <span className="swatch-pill">
+                                <span className="swatch-dot" style={{ background: item.swatch }} aria-hidden="true" />
+                                {item.name}
+                            </span>
                         </label>
                     ))}
                 </div>
@@ -103,7 +102,7 @@ export function BuyBox({ colorway, onColorwayChange }) {
             </dl>
 
             {notice && (
-                <div className="toast sign" role="status">
+                <div className="toast label-card" role="status">
                     <span>
                         <strong>Email draft opened.</strong> Check your mail app and press send.
                     </span>

@@ -1,12 +1,20 @@
 import "./globals.css";
 import { preload } from "react-dom";
-import { Overpass } from "next/font/google";
+import { Bagel_Fat_One, Barlow_Semi_Condensed } from "next/font/google";
 
-// Overpass descends from Highway Gothic, the lettering on road signs, which
-// is the world this page is built on. Self-hosted at build time by next/font.
-const signFont = Overpass({
+// A 1960s pop single: a fat, rounded logotype for the name and section
+// titles, and a narrow grotesque for tracklists, labels and reading text.
+// Self-hosted at build time by next/font.
+const coverFont = Bagel_Fat_One({
+  weight: "400",
   subsets: ["latin"],
-  variable: "--font-sign",
+  variable: "--font-cover",
+  fallback: ["system-ui", "sans-serif"],
+});
+const textFont = Barlow_Semi_Condensed({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-text",
   fallback: ["system-ui", "sans-serif"],
 });
 
@@ -59,7 +67,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#262724",
+  themeColor: "#ff5a00",
 };
 
 const jsonLd = {
@@ -80,7 +88,7 @@ export default function RootLayout({ children }) {
   preload("/draco/draco_decoder.wasm", fetchPreload);
 
   return (
-    <html lang="en" className={signFont.variable}>
+    <html lang="en" className={`${coverFont.variable} ${textFont.variable}`}>
       {/* Browser extensions often inject attributes into <body> before hydration. */}
       <body suppressHydrationWarning>
         <script

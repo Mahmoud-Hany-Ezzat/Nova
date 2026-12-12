@@ -6,7 +6,6 @@ import { chapters, colorways } from "../product";
 import { clamp01, scenes } from "../experience/scenes";
 import { SceneErrorBoundary } from "../experience/SceneErrorBoundary";
 import { BuyBox } from "./BuyBox";
-import { MarkerPlate } from "./MarkerPlate";
 
 // Request the WebGL chunk as soon as this module runs on the client, so it
 // downloads in parallel with hydration (the GLB and Draco files are already
@@ -28,28 +27,28 @@ function readingLine() {
 
 // Higher = the camera catches up with the scroll position faster.
 const SCRUB_RATE = 6;
-// The course drawn on the stage's map: a long loop that ends back near town.
-const ROUTE = "M12 98 C 38 104, 52 70, 74 64 S 104 82, 122 66 S 136 22, 162 24 S 196 46, 188 84";
-const MAP_BOX = "0 0 200 112";
-
-const stateFor = (index, active) => (index < active ? "passed" : index === active ? "active" : "ahead");
+// Radians of turn per pixel dragged, and per arrow-key press.
+const DRAG_SPEED = 0.011;
+const KEY_TURN = 0.45;
 
 export function ProductExperience() {
     const [colorway, setColorway] = useState(colorways[0]);
     const [sceneActive, setSceneActive] = useState(true);
     const sectionRef = useRef(null);
     const blockRefs = useRef([]);
-    const markerRefs = useRef({}); // every plate and map dot that shows marker state
-    const routeRef = useRef(null);
-    const runnerRef = useRef(null);
-    const dotRefs = useRef([]);
+    const trackRefs = useRef([]);
     const progressRef = useRef(0);
+    const spinRef = useRef({ yaw: 0, pitch: 0, velocity: 0, dragging: false });
+
+    // The sleeve colour belongs to the pressing: the whole page's ground
+    // follows the selected colorway (see the [data-colorway] rules).
+    useEffect(() => {
+        document.documentElement.dataset.colorway = colorway.id;
+    }, [colorway]);
 
     useEffect(() => {
         const section = sectionRef.current;
         const blocks = blockRefs.current;
-        const route = routeRef.current;
-        const length = route.getTotalLength();
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
         const last = blocks.length - 1;
         let target = 0;
@@ -58,37 +57,20 @@ export function ProductExperience() {
         let lastTime = 0;
         let activeIndex = -1;
 
-        // Pin each marker dot to its distance along the route.
-        route.style.strokeDasharray = `${length}`;
-        dotRefs.current.forEach((dot, i) => {
-            const point = route.getPointAtLength((length * i) / last);
-            dot.setAttribute("cx", point.x);
-            dot.setAttribute("cy", point.y);
-        });
-
         const render = (progress) => {
             progressRef.current = progress;
-
-            // The course draws itself up to the runner as you scroll.
-            route.style.strokeDashoffset = `${length * (1 - progress)}`;
-            const at = route.getPointAtLength(length * progress);
-            runnerRef.current.setAttribute("transform", `translate(${at.x} ${at.y})`);
-
             const index = Math.round(progress * last);
             if (index !== activeIndex) {
                 activeIndex = index;
-                Object.values(markerRefs.current).forEach((el) => {
-                    if (!el) return;
-                    const i = Number(el.dataset.marker);
-                    el.dataset.state = stateFor(i, index);
-                    if (el.tagName === "BUTTON") el.toggleAttribute("aria-current", i === index);
+                trackRefs.current.forEach((track, i) => {
+                    if (track) track.toggleAttribute("aria-current", i === index);
                 });
             }
         };
 
-        // Progress follows whichever block is crossing the middle of the
-        // viewport, so the camera lands on a chapter's waypoint exactly when
-        // that chapter is centred, whatever the blocks' heights.
+        // Progress follows whichever block is crossing the reading line, so
+        // the camera lands on a chapter's waypoint exactly when that chapter
+        // is centred, whatever the blocks' heights.
         const measure = () => {
             const mid = readingLine();
             const centers = blocks.map((block) => {
@@ -148,6 +130,42 @@ export function ProductExperience() {
         };
     }, []);
 
+    // Drag to spin. Horizontal drags turn the shoe; vertical ones still scroll
+    // the page on touch screens (touch-action: pan-y on the stage).
+    const drag = useRef(null);
+    const onPointerDown = (e) => {
+        if (e.button !== 0) return;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        drag.current = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+        Object.assign(spinRef.current, { dragging: true, velocity: 0 });
+    };
+    const onPointerMove = (e) => {
+        const d = drag.current;
+        if (!d) return;
+        const dx = e.clientX - d.x;
+        const dy = e.clientY - d.y;
+        const dt = Math.max((e.timeStamp - d.t) / 1000, 1 / 240);
+        const spin = spinRef.current;
+        spin.yaw += dx * DRAG_SPEED;
+        spin.pitch = Math.max(-0.35, Math.min(0.35, spin.pitch + dy * DRAG_SPEED * 0.5));
+        // Smooth the release speed so a jittery last frame does not decide it.
+        spin.velocity = spin.velocity * 0.6 + ((dx * DRAG_SPEED) / dt) * 0.4;
+        drag.current = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+    };
+    const endDrag = () => {
+        if (!drag.current) return;
+        drag.current = null;
+        const spin = spinRef.current;
+        spin.velocity = Math.max(-14, Math.min(14, spin.velocity));
+        spin.dragging = false;
+    };
+    const onKeyDown = (e) => {
+        const step = { ArrowLeft: -KEY_TURN, ArrowRight: KEY_TURN }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        spinRef.current.velocity += step * 4;
+    };
+
     const goTo = (index) => {
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const block = blockRefs.current[index];
@@ -159,71 +177,57 @@ export function ProductExperience() {
         });
     };
 
-    const registerMarker = (key) => (el) => {
-        markerRefs.current[key] = el;
-    };
-
     return (
         <section id="overview" className="pdp" ref={sectionRef} aria-label="Nova product details">
             <div className="pdp-stage">
-                <div className="stage-canvas">
+                <div
+                    className="stage-canvas"
+                    tabIndex={0}
+                    role="img"
+                    aria-label={`3D view of Nova in ${colorway.name}. Drag, or use the left and right arrow keys, to turn it.`}
+                    onPointerDown={onPointerDown}
+                    onPointerMove={onPointerMove}
+                    onPointerUp={endDrag}
+                    onPointerCancel={endDrag}
+                    onKeyDown={onKeyDown}
+                >
                     <SceneErrorBoundary>
-                        <Experience progressRef={progressRef} tint={colorway.tint} active={sceneActive} />
+                        <Experience
+                            progressRef={progressRef}
+                            spinRef={spinRef}
+                            tint={colorway.tint}
+                            active={sceneActive}
+                        />
                     </SceneErrorBoundary>
                 </div>
 
-                <nav className="course-map" aria-label="Course: product chapters">
-                    <svg viewBox={MAP_BOX} className="course-svg" aria-hidden="true">
-                        <path d={ROUTE} className="course-planned" />
-                        <path d={ROUTE} className="course-run" ref={routeRef} />
-                        {scenes.map((scene, i) => (
-                            <circle
-                                key={scene.id}
-                                r="4"
-                                className="course-dot"
-                                data-marker={i}
-                                data-state={stateFor(i, 0)}
-                                ref={(el) => {
-                                    dotRefs.current[i] = el;
-                                    registerMarker(`dot-${i}`)(el);
-                                }}
-                            />
-                        ))}
-                        <g ref={runnerRef} className="course-runner">
-                            <circle r="6.5" />
-                        </g>
-                    </svg>
-                    <ol className="course-legend">
+                <h1 className="cover-title">Nova</h1>
+                <p className="stage-hint" aria-hidden="true">
+                    Drag to turn
+                </p>
+
+                <nav className="tracklist" aria-label="Chapters">
+                    <ol>
                         {scenes.map((scene, i) => (
                             <li key={scene.id}>
                                 <button
                                     type="button"
-                                    className="plate"
-                                    data-marker={i}
-                                    data-state={stateFor(i, 0)}
+                                    ref={(el) => (trackRefs.current[i] = el)}
                                     aria-current={i === 0 ? "true" : undefined}
-                                    aria-label={`${scene.marker}: ${scene.label}`}
-                                    ref={registerMarker(`legend-${i}`)}
                                     onClick={() => goTo(i)}
                                 >
-                                    {scene.marker}
+                                    <span className="track-no">{String(i + 1).padStart(2, "0")}</span>
+                                    {scene.label}
                                 </button>
                             </li>
                         ))}
                     </ol>
                 </nav>
-
-                <p className="stage-caption" aria-live="polite">
-                    {colorway.name}
-                </p>
             </div>
 
             <div className="pdp-info">
                 <div className="pdp-block pdp-block-buy" ref={(el) => (blockRefs.current[0] = el)}>
-                    <div className="block-inner">
-                        <MarkerPlate index={0} label={scenes[0].marker} innerRef={registerMarker("block-0")} />
-                        <BuyBox colorway={colorway} onColorwayChange={setColorway} />
-                    </div>
+                    <BuyBox colorway={colorway} onColorwayChange={setColorway} />
                 </div>
                 {chapters.map((chapter, i) => (
                     <article
@@ -232,12 +236,7 @@ export function ProductExperience() {
                         className="pdp-block chapter"
                         ref={(el) => (blockRefs.current[i + 1] = el)}
                     >
-                        <div className="block-inner chapter-copy">
-                            <MarkerPlate
-                                index={i + 1}
-                                label={scenes[i + 1].marker}
-                                innerRef={registerMarker(`block-${i + 1}`)}
-                            />
+                        <div className="chapter-copy">
                             <h2 className="chapter-title">{chapter.title}</h2>
                             <p className="chapter-body">{chapter.body}</p>
                             {chapter.note && <p className="chapter-note">{chapter.note}</p>}

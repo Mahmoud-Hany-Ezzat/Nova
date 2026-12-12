@@ -3,11 +3,6 @@ import { Canvas } from "@react-three/fiber";
 import { ContactShadows } from "@react-three/drei";
 import { Model } from "../components/Model";
 import { CameraRig } from "./CameraRig";
-import { Road } from "./Road";
-import { ROAD_Y } from "./scenes";
-
-// Matches --asphalt in globals.css so the road fades into the page.
-const ASPHALT = "#262724";
 
 function useIsMobile() {
     const [isMobile, setIsMobile] = useState(() => window.matchMedia("(max-width: 899px)").matches);
@@ -20,7 +15,9 @@ function useIsMobile() {
     return isMobile;
 }
 
-export function Experience({ progressRef, tint, active = true }) {
+// A transparent canvas: the page's flat sleeve colour is the backdrop, so
+// the shoe sits on the same printed ground as the type.
+export function Experience({ progressRef, spinRef, tint, active = true }) {
     const keyLightRef = useRef();
     const rimLightRef = useRef();
     const isMobile = useIsMobile();
@@ -29,25 +26,22 @@ export function Experience({ progressRef, tint, active = true }) {
         <Canvas
             frameloop={active ? "always" : "never"}
             dpr={isMobile ? [1, 1.5] : [1, 1.75]}
-            camera={{ position: [-0.35, 1.75, 6.6], fov: 40 }}
-            gl={{ antialias: true, powerPreference: "high-performance" }}
+            camera={{ position: [-0.5, 0.45, 4.3], fov: 40 }}
+            gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
         >
-            <color attach="background" args={[ASPHALT]} />
-            <fog attach="fog" args={[ASPHALT, 7, 16]} />
             <Suspense fallback={null}>
-                {/* Overcast daylight: a bright sky, light bounced off the road. */}
-                <hemisphereLight intensity={1.3} color="#f4f2ec" groundColor="#4a4a45" />
-                <directionalLight ref={keyLightRef} position={[3, 6, 4]} intensity={2.4} />
-                <directionalLight ref={rimLightRef} position={[-4, 2.5, -3]} intensity={1.2} color="#ffe9cf" />
-                <Model progressRef={progressRef} tint={tint} scale={0.006} position={[0, 0, 0]} />
-                <Road y={ROAD_Y} />
+                {/* Flat studio daylight, warm from the front, like a sleeve photo. */}
+                <hemisphereLight intensity={1.4} color="#fff8ee" groundColor="#c9a184" />
+                <directionalLight ref={keyLightRef} position={[3, 5, 4]} intensity={1.9} color="#fff4e6" />
+                <directionalLight ref={rimLightRef} position={[-4, 2, -3]} intensity={1} color="#ffffff" />
+                <Model progressRef={progressRef} spinRef={spinRef} tint={tint} scale={0.006} position={[0, 0, 0]} />
                 <ContactShadows
-                    position={[0, ROAD_Y + 0.005, 0]}
-                    opacity={0.75}
+                    position={[0, -0.72, 0]}
+                    opacity={0.38}
                     scale={7}
-                    blur={2.2}
+                    blur={2.4}
                     far={2.2}
-                    color="#000000"
+                    color="#3a1f16"
                     resolution={isMobile ? 256 : 512}
                 />
             </Suspense>

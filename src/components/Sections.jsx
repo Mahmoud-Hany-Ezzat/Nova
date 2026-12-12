@@ -19,7 +19,7 @@ export function Specs() {
                 <h2 className="section-title">Specifications</h2>
                 <p className="section-lede">Measured on a US Men&apos;s 9. Figures describe the concept.</p>
             </header>
-            <div className="sign spec-sign">
+            <div className="label-card spec-card">
                 <dl className="spec-table">
                     {specs.map(([term, value]) => (
                         <div key={term}>
@@ -50,7 +50,7 @@ export function Details() {
                             fill
                             sizes={item.wide ? "(max-width: 760px) 100vw, 60vw" : "(max-width: 760px) 100vw, 40vw"}
                         />
-                        <figcaption className="plate detail-plate">{item.caption}</figcaption>
+                        <figcaption className="detail-caption">{item.caption}</figcaption>
                     </figure>
                 ))}
             </div>

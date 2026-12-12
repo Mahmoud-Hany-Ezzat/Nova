@@ -1,29 +1,36 @@
-/* Nova: race course wayfinding.
-   Asphalt owns every region; paint white carries type and rules; a dashed
-   paint-yellow centreline is the structure; signal orange marks only the
-   active marker and the primary action. Reflective sign panels hold the
-   buy box and the spec sheet. */
+/* Nova: pop single sleeve.
+   One flat, saturated ground owns the page and belongs to the selected
+   colorway (the pressing). Deep brown ink for reading text, a fat rounded
+   logotype for the name and section titles, off-white label cards for the
+   buy box and spec sheet, and rounded pills for every control. */
 
 :root {
-  --asphalt: #262724;
-  --asphalt-raised: #30312d;
-  --asphalt-deep: #1c1d1a;
-  --paint: #ecebe4;
-  --paint-soft: #cfcdc5;
-  --paint-muted: #a9a79e;
-  --rule: rgba(236, 235, 228, 0.16);
-  --yellow: #e8bf2e;
-  --signal: #ff5a1f;
-  --signal-ink: #1b1b19;
-  --sign: #f4f2ec;
-  --sign-ink: #1f201d;
-  --sign-muted: #5b5a54;
-  --sign-rule: rgba(31, 32, 29, 0.16);
-  --nav-h: 60px;
+  --ground: #fe5800; /* Sea Salt: tangerine */
+  --cover-ink: #ffffff; /* the logotype on this ground */
+  --ink: #3a1f16;
+  --ink-soft: #5a3426;
+  --label: #fff8ee;
+  --label-ink: #3a1f16;
+  --label-muted: #7a5244;
+  --rule: rgba(58, 31, 22, 0.28);
+  --nav-h: 64px;
   --gutter: clamp(20px, 4vw, 64px);
-  --sign-radius: 16px;
-  --plate-radius: 4px;
+  --card-radius: 24px;
+  --pill: 999px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --fade: 0.7s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* Each pressing's sleeve colour. Contrast: deep brown on every ground is
+   4.7:1 or better; the logotype is large text (3:1 or better). */
+html[data-colorway="phantom"] {
+  --ground: #f6d6b3;
+  --cover-ink: #3a1f16;
+}
+
+html[data-colorway="solar"] {
+  --ground: #00c7c3;
+  --cover-ink: #3a1f16;
 }
 
 *,
@@ -35,21 +42,33 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--nav-h);
-  scrollbar-color: #55564f var(--asphalt-deep);
-  color-scheme: dark;
+  scrollbar-color: var(--ink) var(--ground);
+  background: var(--ground);
+  transition: background-color var(--fade);
 }
 
 body {
   margin: 0;
-  background-color: var(--asphalt);
-  /* Fine aggregate grain, so the page reads as road surface, not flat grey. */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  color: var(--paint);
-  font-family: var(--font-sign), system-ui, sans-serif;
-  font-size: 16px;
+  color: var(--ink);
+  font-family: var(--font-text), system-ui, sans-serif;
+  font-size: 17px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  caret-color: var(--signal);
+  font-variant-numeric: tabular-nums;
+  caret-color: var(--ink);
+}
+
+/* Matte offset paper: a fine grain over every region, never over controls'
+   hit areas (pointer-events: none). */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .12 0 0 0 0 .09 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 a {
@@ -66,7 +85,6 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-weight: 800;
   text-wrap: balance;
 }
 
@@ -75,17 +93,13 @@ p {
 }
 
 ::selection {
-  background: var(--signal);
-  color: var(--signal-ink);
+  background: var(--ink);
+  color: var(--label);
 }
 
 :focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
-}
-
-.sign :focus-visible {
-  outline-color: var(--sign-ink);
 }
 
 .sr-only,
@@ -101,75 +115,20 @@ p {
   border: 0;
 }
 
-/* Shared world parts: marker plates and sign panels */
+/* Shared parts */
 
-.plate {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 28px;
-  padding: 0 9px;
-  border: 2px solid var(--paint);
-  border-radius: var(--plate-radius);
-  background: var(--asphalt);
-  color: var(--paint);
-  font: 800 12px/1 var(--font-sign);
-  letter-spacing: 0.06em;
+.caps {
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  transition:
-    background-color 0.3s var(--ease-out),
-    border-color 0.3s var(--ease-out),
-    color 0.3s var(--ease-out);
 }
 
-.plate[data-state="active"] {
-  background: var(--signal);
-  border-color: var(--signal);
-  color: var(--signal-ink);
-}
-
-.plate[data-state="passed"] {
-  border-color: var(--paint-muted);
-  color: var(--paint-muted);
-}
-
-.plate-tick {
-  display: none;
-  width: 11px;
-  height: 11px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.plate[data-state="passed"] .plate-tick {
-  display: block;
-}
-
-button.plate {
-  cursor: pointer;
-}
-
-button.plate:hover {
-  border-color: var(--signal);
-}
-
-/* A reflective road-sign panel: white sheeting, an inset border stripe, sign
-   corners, and the panel's real shadow on the road. */
-.sign {
-  position: relative;
-  background: var(--sign);
-  color: var(--sign-ink);
-  border-radius: var(--sign-radius);
+/* The sleeve's printed label: off-white card, deep brown ink. */
+.label-card {
+  background: var(--label);
+  color: var(--label-ink);
+  border-radius: var(--card-radius);
   padding: clamp(24px, 2.6vw, 36px);
-  box-shadow:
-    inset 0 0 0 6px var(--sign),
-    inset 0 0 0 8.5px var(--sign-ink),
-    0 22px 40px -20px rgba(0, 0, 0, 0.7);
 }
 
 /* Navigation */
@@ -183,56 +142,59 @@ button.plate:hover {
   align-items: center;
   gap: 40px;
   padding: 0 var(--gutter);
-  background: var(--asphalt);
-  border-bottom: 1px solid var(--rule);
+  background: var(--ground);
+  border-bottom: 2px solid var(--ink);
+  transition: background-color var(--fade);
 }
 
 .brand {
   display: inline-flex;
   align-items: baseline;
-  gap: 8px;
-  font: 900 24px/1 var(--font-sign);
-  letter-spacing: -0.03em;
+  gap: 10px;
+  font: 400 28px/1 var(--font-cover), system-ui, sans-serif;
+  color: var(--ink);
 }
 
 .brand-tag {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--paint-muted);
+  font: 600 12px/1 var(--font-text), system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .nav-links {
   display: flex;
-  gap: 28px;
+  gap: 30px;
   font-size: 14px;
   font-weight: 600;
-  color: var(--paint-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .nav-links a {
-  transition: color 0.2s;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
 }
 
 .nav-links a:hover {
-  color: var(--paint);
+  border-bottom-color: var(--ink);
 }
 
 .nav-cta {
   margin-left: auto;
-  padding: 7px 14px;
-  border: 2px solid var(--paint);
-  border-radius: var(--plate-radius);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  padding: 9px 20px;
+  border: 2px solid var(--ink);
+  border-radius: var(--pill);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  transition: border-color 0.2s, color 0.2s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .nav-cta:hover {
-  border-color: var(--signal);
-  color: var(--signal);
+  background: var(--ink);
+  color: var(--label);
 }
 
 .menu-toggle {
@@ -251,8 +213,8 @@ button.plate:hover {
   right: 0;
   display: grid;
   padding: 8px var(--gutter) 20px;
-  background: var(--asphalt);
-  border-bottom: 1px solid var(--rule);
+  background: var(--ground);
+  border-bottom: 2px solid var(--ink);
 }
 
 .mobile-menu a {
@@ -260,9 +222,11 @@ button.plate:hover {
   border-bottom: 1px solid var(--rule);
   font-size: 18px;
   font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-/* Product: the road stage, pinned, beside the course column */
+/* Product: the cover (stage) pinned beside the label and the chapters */
 
 .pdp {
   display: grid;
@@ -276,8 +240,6 @@ button.plate:hover {
   top: var(--nav-h);
   height: calc(100svh - var(--nav-h));
   overflow: hidden;
-  background: var(--asphalt);
-  border-right: 1px solid var(--rule);
 }
 
 .stage-canvas,
@@ -286,20 +248,47 @@ button.plate:hover {
   inset: 0;
 }
 
+.stage-canvas {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.stage-canvas:active {
+  cursor: grabbing;
+}
+
+.stage-canvas:focus-visible {
+  outline-offset: -6px;
+  border-radius: var(--card-radius);
+}
+
 .stage-canvas canvas {
   display: block;
 }
 
-.stage-caption {
+/* The logotype, set huge on the cover like the sleeve's title. */
+.cover-title {
   position: absolute;
-  top: 20px;
-  left: 24px;
+  top: clamp(12px, 2vw, 28px);
+  left: var(--gutter);
+  margin: 0;
+  font: 400 clamp(88px, 13vw, 210px) / 0.85 var(--font-cover), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--cover-ink);
+  pointer-events: none;
+  transition: color var(--fade);
+}
+
+.stage-hint {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
   margin: 0;
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--paint-soft);
+  pointer-events: none;
 }
 
 .scene-error {
@@ -308,99 +297,58 @@ button.plate:hover {
   display: grid;
   place-items: center;
   padding: 24px;
-  color: var(--paint-muted);
   text-align: center;
-  font-size: 14px;
+  font-size: 15px;
 }
 
-/* The course map: the route draws itself as you scroll */
+/* The tracklist on the cover: the chapters, numbered like a sleeve. */
 
-.course-map {
+.tracklist {
   position: absolute;
-  left: 24px;
-  bottom: 24px;
+  left: var(--gutter);
+  bottom: 22px;
+}
+
+.tracklist ol {
   display: grid;
-  gap: 12px;
-  padding: 16px 16px 14px;
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  background: rgba(28, 29, 26, 0.86);
-}
-
-.course-svg {
-  display: block;
-  width: 232px;
-  height: auto;
-  overflow: visible;
-}
-
-.course-planned,
-.course-run {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.course-planned {
-  stroke: var(--paint-muted);
-  stroke-width: 2;
-  stroke-dasharray: 2 5;
-  opacity: 0.55;
-}
-
-.course-run {
-  stroke: var(--paint);
-  stroke-width: 3.5;
-}
-
-.course-dot {
-  fill: var(--asphalt);
-  stroke: var(--paint-muted);
-  stroke-width: 2;
-  transition: fill 0.3s var(--ease-out), stroke 0.3s var(--ease-out);
-}
-
-.course-dot[data-state="passed"] {
-  fill: var(--paint);
-  stroke: var(--paint);
-}
-
-.course-dot[data-state="active"] {
-  fill: var(--signal);
-  stroke: var(--signal);
-}
-
-.course-runner circle {
-  fill: var(--signal);
-  stroke: var(--asphalt-deep);
-  stroke-width: 2.5;
-}
-
-.course-legend {
-  display: flex;
-  gap: 6px;
+  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* The course column: a dashed centreline with plates mounted on it */
-
-.pdp-info {
-  position: relative;
-  padding-left: 72px;
+.tracklist button {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 6px 14px 6px 10px;
+  margin-left: -10px;
+  border: 0;
+  border-radius: var(--pill);
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
 }
 
-.pdp-info::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 30px;
-  width: 4px;
-  background: repeating-linear-gradient(to bottom, var(--yellow) 0 26px, transparent 26px 46px);
-  opacity: 0.85;
+.track-no {
+  font-weight: 500;
 }
+
+.tracklist button:hover {
+  background: rgba(255, 248, 238, 0.45);
+}
+
+/* The playing track: the only filled row. */
+.tracklist button[aria-current] {
+  background: var(--ink);
+  color: var(--label);
+}
+
+/* The column: the label card, then the chapters */
 
 .pdp-block {
   min-height: calc(100svh - var(--nav-h));
@@ -408,17 +356,6 @@ button.plate:hover {
   flex-direction: column;
   justify-content: center;
   padding: 40px 0;
-}
-
-.block-inner {
-  position: relative;
-}
-
-.plate-post {
-  position: absolute;
-  top: 6px;
-  left: -40px;
-  transform: translateX(-50%);
 }
 
 .chapter {
@@ -431,39 +368,27 @@ button.plate:hover {
   max-width: 500px;
 }
 
-.buy .plate-post {
-  top: 28px;
-}
-
-.buy-title {
-  font-size: clamp(52px, 5.6vw, 84px);
-  font-weight: 900;
-  line-height: 0.85;
-  letter-spacing: -0.04em;
-}
-
 .buy-meta {
   display: flex;
   align-items: baseline;
-  gap: 14px;
-  margin: 18px 0 0;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
   font-size: 15px;
-  color: var(--sign-muted);
+  color: var(--label-muted);
 }
 
 .buy-price {
-  font-size: 24px;
-  font-weight: 800;
-  color: var(--sign-ink);
-  font-variant-numeric: tabular-nums;
+  font: 400 44px/1 var(--font-cover), system-ui, sans-serif;
+  color: var(--label-ink);
 }
 
 .buy-summary {
   margin: 14px 0 0;
   max-width: 44ch;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--sign-muted);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-soft);
 }
 
 .option {
@@ -475,47 +400,64 @@ button.plate:hover {
 
 .option legend {
   padding: 0;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .option-value {
   margin-left: 8px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--sign-muted);
+  color: var(--label-muted);
 }
 
 .swatches {
   display: flex;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .swatch {
   cursor: pointer;
 }
 
-.swatch span[aria-hidden] {
-  display: block;
-  width: 38px;
-  height: 38px;
+.swatch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px 0 8px;
+  border: 2px solid var(--rule);
+  border-radius: var(--pill);
+  font-size: 15px;
+  font-weight: 600;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.swatch-dot {
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
-  outline: 2.5px solid transparent;
-  outline-offset: 3px;
-  transition: outline-color 0.2s;
+  box-shadow: inset 0 0 0 1px rgba(58, 31, 22, 0.25);
 }
 
-.swatch input:checked + span {
-  outline-color: var(--sign-ink);
+.swatch:hover .swatch-pill {
+  border-color: var(--label-ink);
 }
 
-.swatch input:focus-visible + span {
-  outline: 2.5px dashed var(--sign-ink);
+.swatch input:checked + .swatch-pill {
+  background: var(--label-ink);
+  border-color: var(--label-ink);
+  color: var(--label);
+}
+
+.swatch input:focus-visible + .swatch-pill {
+  outline: 3px solid var(--label-ink);
+  outline-offset: 2px;
 }
 
 .sizes {
@@ -528,55 +470,54 @@ button.plate:hover {
   display: grid;
   place-items: center;
   height: 44px;
-  border: 2px solid var(--sign-rule);
-  border-radius: var(--plate-radius);
-  font-size: 15px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  border: 2px solid var(--rule);
+  border-radius: var(--pill);
+  font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
   transition: border-color 0.15s, background-color 0.15s, color 0.15s;
 }
 
 .size span:hover {
-  border-color: var(--sign-ink);
+  border-color: var(--label-ink);
 }
 
 .size input:checked + span {
-  background: var(--sign-ink);
-  border-color: var(--sign-ink);
-  color: var(--sign);
+  background: var(--label-ink);
+  border-color: var(--label-ink);
+  color: var(--label);
 }
 
 .size input:focus-visible + span {
-  outline: 3px solid var(--sign-ink);
+  outline: 3px solid var(--label-ink);
   outline-offset: 2px;
 }
 
 .option-error {
   margin: 10px 0 0;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: #a3241b;
 }
 
 .buy-cta {
   width: 100%;
-  height: 56px;
-  margin-top: 22px;
+  height: 58px;
+  margin-top: 24px;
   border: 0;
-  border-radius: 8px;
-  background: var(--signal);
-  color: var(--signal-ink);
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
+  border-radius: var(--pill);
+  background: var(--label-ink);
+  color: var(--label);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
   transition: background-color 0.2s, transform 0.12s var(--ease-out);
 }
 
 .buy-cta:hover {
-  background: #ff6d37;
+  background: #57301f;
 }
 
 .buy-cta:active {
@@ -585,8 +526,8 @@ button.plate:hover {
 
 .buy-fine {
   margin: 10px 0 0;
-  font-size: 13px;
-  color: var(--sign-muted);
+  font-size: 14px;
+  color: var(--label-muted);
   text-align: center;
 }
 
@@ -594,7 +535,7 @@ button.plate:hover {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   margin: 24px 0 0;
-  border-top: 2.5px solid var(--sign-ink);
+  border-top: 2px solid var(--label-ink);
 }
 
 .quick-specs div {
@@ -604,43 +545,43 @@ button.plate:hover {
 .quick-specs dt {
   font-size: 12px;
   font-weight: 600;
-  color: var(--sign-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--label-muted);
 }
 
 .quick-specs dd {
   margin: 4px 0 0;
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+  font-size: 24px;
+  font-weight: 700;
 }
 
-/* Chapters */
+/* Chapters: set straight on the sleeve colour */
 
 .chapter-copy {
   max-width: 480px;
 }
 
 .chapter-title {
-  font-size: clamp(32px, 3.4vw, 50px);
+  font-size: clamp(34px, 3.4vw, 50px);
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
 }
 
 .chapter-body {
-  margin: 22px 0 0;
-  font-size: 18px;
-  line-height: 1.6;
-  color: var(--paint-soft);
+  margin: 20px 0 0;
+  font-size: 19px;
+  line-height: 1.55;
 }
 
 .chapter-note {
-  margin: 22px 0 0;
-  padding-top: 18px;
-  border-top: 1px solid var(--rule);
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--paint-muted);
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 2px solid var(--ink);
+  font-size: 16px;
+  line-height: 1.55;
 }
 
 /* Toast */
@@ -654,9 +595,10 @@ button.plate:hover {
   align-items: center;
   gap: 16px;
   width: min(400px, calc(100vw - 40px));
-  padding: 16px 18px;
-  font-size: 14px;
+  padding: 16px 20px;
+  font-size: 15px;
   line-height: 1.45;
+  box-shadow: 0 16px 32px -18px rgba(58, 31, 22, 0.6);
   animation: toast-in 0.3s var(--ease-out);
 }
 
@@ -689,7 +631,7 @@ button.plate:hover {
 
 .section {
   padding: clamp(80px, 10vw, 140px) var(--gutter);
-  border-top: 1px solid var(--rule);
+  border-top: 2px solid var(--ink);
 }
 
 .section-head {
@@ -701,19 +643,18 @@ button.plate:hover {
 }
 
 .section-title {
-  font-size: clamp(40px, 5vw, 76px);
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  font: 400 clamp(52px, 7vw, 96px) / 0.9 var(--font-cover), system-ui, sans-serif;
+  color: var(--cover-ink);
+  transition: color var(--fade);
 }
 
 .section-lede {
   margin: 0;
   max-width: 40ch;
-  color: var(--paint-muted);
-  font-size: 16px;
+  font-size: 17px;
 }
 
-.spec-sign {
+.spec-card {
   max-width: 1100px;
 }
 
@@ -729,9 +670,9 @@ button.plate:hover {
   justify-content: space-between;
   align-items: baseline;
   gap: 24px;
-  padding: 18px 0;
-  border-bottom: 2px solid var(--sign-rule);
-  font-size: 17px;
+  padding: 16px 0;
+  border-bottom: 2px solid var(--rule);
+  font-size: 18px;
 }
 
 .spec-table div:nth-last-child(-n + 2) {
@@ -739,22 +680,24 @@ button.plate:hover {
 }
 
 .spec-table dt {
+  font-size: 14px;
   font-weight: 600;
-  color: var(--sign-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--label-muted);
 }
 
 .spec-table dd {
   margin: 0;
-  font-weight: 800;
+  font-weight: 700;
   text-align: right;
-  font-variant-numeric: tabular-nums;
 }
 
 .detail-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   grid-auto-rows: clamp(260px, 32vw, 520px);
-  gap: 12px;
+  gap: 14px;
 }
 
 .detail {
@@ -762,8 +705,8 @@ button.plate:hover {
   grid-column: span 5;
   margin: 0;
   overflow: hidden;
-  border-radius: 6px;
-  background: var(--asphalt-raised);
+  border-radius: var(--card-radius);
+  background: var(--label);
 }
 
 .detail-wide {
@@ -774,19 +717,27 @@ button.plate:hover {
   object-fit: cover;
 }
 
-.detail-plate {
+.detail-caption {
   position: absolute;
   left: 14px;
   bottom: 14px;
+  padding: 6px 14px;
+  border-radius: var(--pill);
+  background: var(--label);
+  color: var(--label-ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .faq-list {
   max-width: 860px;
-  border-top: 2px solid var(--paint);
+  border-top: 2px solid var(--ink);
 }
 
 .faq details {
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 2px solid var(--rule);
 }
 
 .faq summary {
@@ -794,10 +745,11 @@ button.plate:hover {
   justify-content: space-between;
   align-items: center;
   gap: 24px;
-  padding: 24px 0;
-  font-size: 21px;
+  padding: 22px 0;
+  font-size: 22px;
   font-weight: 700;
-  letter-spacing: -0.015em;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   cursor: pointer;
   list-style: none;
 }
@@ -810,8 +762,8 @@ button.plate:hover {
   flex: none;
   width: 18px;
   height: 18px;
-  stroke: var(--paint-muted);
-  stroke-width: 2;
+  stroke: var(--ink);
+  stroke-width: 2.5;
   stroke-linecap: round;
   transition: transform 0.3s var(--ease-out);
 }
@@ -821,14 +773,13 @@ button.plate:hover {
 }
 
 .faq details p {
-  margin: 0 0 26px;
+  margin: 0 0 24px;
   max-width: 62ch;
-  color: var(--paint-soft);
-  font-size: 17px;
-  line-height: 1.65;
+  font-size: 18px;
+  line-height: 1.6;
 }
 
-/* Footer */
+/* Footer: the back of the sleeve */
 
 .site-footer {
   display: grid;
@@ -836,17 +787,13 @@ button.plate:hover {
   gap: 40px;
   align-items: start;
   padding: 44px var(--gutter);
-  background: var(--asphalt-deep);
-  font-size: 13px;
-  color: var(--paint-muted);
+  background: var(--ink);
+  color: var(--label);
+  font-size: 14px;
 }
 
 .footer-brand {
-  font-size: 22px;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--paint);
+  font: 400 30px/1 var(--font-cover), system-ui, sans-serif;
 }
 
 .footer-note {
@@ -855,7 +802,7 @@ button.plate:hover {
   line-height: 1.6;
 }
 
-/* Tablet & phone: the stage pins to the top, the course scrolls beneath it */
+/* Tablet & phone: the cover pins to the top, the chapters scroll beneath */
 
 @media (max-width: 899px) {
   .nav-links,
@@ -876,51 +823,48 @@ button.plate:hover {
   .pdp-stage {
     z-index: 2;
     height: 46svh;
-    border-right: 0;
-    border-bottom: 1px solid var(--rule);
+    background: var(--ground);
+    border-bottom: 2px solid var(--ink);
+    transition: background-color var(--fade);
   }
 
-  .course-map {
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    padding: 8px;
-    background: rgba(28, 29, 26, 0.9);
+  .cover-title {
+    font-size: clamp(64px, 20vw, 110px);
   }
 
-  .course-svg {
+  .stage-hint {
     display: none;
   }
 
-  .course-legend {
+  .tracklist {
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+  }
+
+  .tracklist ol {
+    grid-template-columns: repeat(4, auto);
     justify-content: space-between;
   }
 
-  .stage-caption {
-    top: 12px;
-    left: 16px;
+  .tracklist button {
+    margin: 0;
+    padding: 6px 10px;
     font-size: 12px;
+    gap: 6px;
+  }
+
+  .track-no {
+    display: none;
   }
 
   .pdp-info {
-    padding: 0 var(--gutter) 0 76px;
-  }
-
-  .pdp-info::before {
-    left: 36px;
-    width: 3px;
-  }
-
-  .plate-post {
-    left: -36px;
-    height: 24px;
-    padding: 0 6px;
-    font-size: 10px;
+    padding: 0 var(--gutter);
   }
 
   .pdp-block {
     min-height: 0;
-    padding: 36px 0;
+    padding: 28px 0;
   }
 
   .chapter {
@@ -937,7 +881,7 @@ button.plate:hover {
   }
 
   .spec-table div:nth-last-child(2) {
-    border-bottom: 2px solid var(--sign-rule);
+    border-bottom: 2px solid var(--rule);
   }
 
   .detail,
@@ -960,12 +904,15 @@ button.plate:hover {
     scroll-behavior: auto;
   }
 
-  .toast {
-    animation: none;
+  html,
+  .site-nav,
+  .pdp-stage,
+  .cover-title,
+  .section-title {
+    transition: none;
   }
 
-  .plate,
-  .course-dot {
-    transition: none;
+  .toast {
+    animation: none;
   }
 }
