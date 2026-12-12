@@ -1,8 +1,8 @@
 # Nova
 
-A product page for a concept running shoe, built around a live 3D model.
+A product page for Nova, a concept road-running shoe, built around a live 3D model.
 
-The shoe stays pinned on the left while the product details scroll on the right. Each chapter moves the camera to the part of the shoe it describes, and choosing a colorway recolours the model in place.
+The shoe sits on a pale studio panel pinned on the left, with price, colour, size and a launch button beside it. You can turn the shoe, jump the camera to any part of it, and recolour it in place. As the details scroll on the right, each chapter moves the camera to the part it describes.
 
 **Live site:** [nova-woad-gamma.vercel.app](https://nova-woad-gamma.vercel.app)
 
@@ -10,10 +10,11 @@ The shoe stays pinned on the left while the product details scroll on the right.
 
 ## Features
 
+- **3D configurator.** Drag the shoe, use the arrow keys, or press the Turn left and Turn right buttons to spin it with inertia. Four part views (Upper, Midsole, Heel, Outsole) fly the camera to that part; pressing the view again, or scrolling on, hands the camera back to the chapters.
 - **Scroll-directed camera.** Four waypoints (Overview, Upper, Midsole, Fit) are tied to the blocks in the info column. The camera eases between them as each block crosses the middle of the screen, and clicking a chapter name scrolls to it.
-- **Live colorways.** Each colorway is a set of tints for the model's four materials (upper, sole, laces, lining). Switching fades between them over a few frames instead of swapping textures.
-- **Buy box.** Colorway swatches, a US size grid and a launch-notification button. Nova isn't on sale, so the button opens an email draft with the chosen colorway and size.
-- **Specs, details and FAQ.** Server-rendered sections below the 3D stage, with native `<details>` for the FAQ.
+- **Live colorways.** Each colorway is a set of tints for the model's four materials (upper, sole, laces, lining). Switching fades between them over a few frames instead of swapping textures, and the studio panel shifts to a matching paper tone.
+- **Buy box and sticky bar.** Colorway swatches, a US size grid and a launch-notification button. Once that button scrolls out of view, a bar with the colorway, size, price and a Notify me button slides up. Nova isn't on sale, so both open an email draft with the chosen colorway and size.
+- **Specs, details, FAQ and launch.** Server-rendered sections below the 3D stage, with native `<details>` for the FAQ, ending on a launch call to action.
 - **Responsive.** On narrow screens the 3D stage pins to the top and the content scrolls beneath it.
 
 ## Performance
@@ -22,7 +23,7 @@ The shoe stays pinned on the left while the product details scroll on the right.
 - The canvas stops rendering frames once the stage scrolls out of view.
 - Scroll progress comes from a small `requestAnimationFrame` loop (no animation library). It reads layout in the scroll handler, writes styles in the frame, and sleeps once it settles.
 - The model is Draco-compressed with WebP textures (about 550 KB). Photos go through `next/image` with responsive `sizes`, blur placeholders, and AVIF output.
-- Fonts (Manrope, DM Sans) are self-hosted through `next/font`.
+- Fonts (Barlow Condensed for headlines, Barlow for text) are self-hosted through `next/font`.
 - The page is prerendered as static HTML.
 
 ## Stack
@@ -52,22 +53,22 @@ app/
 src/
   product.js            Product data: colorways, sizes, chapters, specs, FAQ
   components/
-    ProductExperience   Pinned 3D stage, chapter nav, scroll progress
-    BuyBox              Colorway, size and launch-notification controls
-    Sections            Specs, details grid, FAQ
-    Model               GLB loading, material tints, idle motion
+    ProductExperience   Pinned 3D stage, turn buttons, part views, chapter progress
+    BuyBox              Colorway, size, launch button and sticky buy bar
+    Sections            Specs, details grid, FAQ, launch call to action
+    Model               GLB loading, material tints, spin physics, idle motion
     Navbar, Footer
   experience/
-    scenes.js           Camera waypoints per chapter
+    scenes.js           Camera waypoints per chapter and per part view
     CameraRig           Camera and light interpolation between waypoints
     Experience          Canvas, lights, contact shadow
-  assets/               Product photography
+  assets/               Product views for the details grid
 public/
   sneaker-optimized.glb Draco-compressed model
   draco/                Self-hosted Draco decoder
 ```
 
-Most content changes only touch `src/product.js`. To reframe a chapter, edit its camera `position` and `target` in `src/experience/scenes.js`.
+Most content changes only touch `src/product.js`. To reframe a chapter or a part view, edit its camera `position` and `target` in `src/experience/scenes.js`. The design system is documented in `DESIGN.md`.
 
 ## Credits
 
