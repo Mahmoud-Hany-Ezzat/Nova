@@ -1,34 +1,48 @@
-import Image from "next/image";
 import BottomImage from "../assets/bottom.jpg";
 import DarkImage from "../assets/dark.jpg";
 import LightImage from "../assets/light.jpg";
 import SideImage from "../assets/side.jpg";
-import { faqs, specs } from "../product";
+import { faqs } from "../product";
+import { DetailGallery } from "./DetailGallery";
+import { SpecExplorer } from "./SpecExplorer";
 
 const details = [
-    { image: SideImage, alt: "Nova in profile, showing the knit upper and rocker shape", caption: "Profile", wide: true },
-    { image: BottomImage, alt: "Nova outsole with rubber at the heel and forefoot", caption: "Outsole" },
-    { image: LightImage, alt: "Nova three-quarter view against a warm studio backdrop", caption: "Three-quarter" },
-    { image: DarkImage, alt: "Nova under a single spotlight on a dark set", caption: "Low light", wide: true },
+    {
+        image: LightImage,
+        alt: "Nova from the side on a warm orange studio set",
+        caption: "Profile",
+        note: "The lateral side on a warm studio set.",
+    },
+    {
+        image: SideImage,
+        alt: "Nova up close from the front quarter, showing the laces, mesh toe and N logo",
+        caption: "Close-up",
+        note: "The laces, the mesh toe and the stitched N.",
+    },
+    {
+        image: BottomImage,
+        alt: "Nova seen from below, showing the outsole tread",
+        caption: "Outsole",
+        note: "The tread pattern underfoot.",
+    },
+    {
+        image: DarkImage,
+        alt: "Nova from the side under a single spotlight on a dark set",
+        caption: "Low light",
+        note: "The same side view under a single spotlight.",
+    },
 ];
 
 export function Specs() {
     return (
         <section id="specs" className="section specs">
-            <header className="section-head">
+            <header className="section-head section-head-center">
                 <h2 className="section-title">Specifications</h2>
-                <p className="section-lede">Measured on a US Men&apos;s 9. Figures describe the concept.</p>
+                <p className="section-lede">
+                    Measured on a US Men&apos;s 9 and drawn to scale. Figures describe the concept.
+                </p>
             </header>
-            <div className="spec-panel">
-                <dl className="spec-table">
-                    {specs.map(([term, value]) => (
-                        <div key={term}>
-                            <dt>{term}</dt>
-                            <dd>{value}</dd>
-                        </div>
-                    ))}
-                </dl>
-            </div>
+            <SpecExplorer />
         </section>
     );
 }
@@ -36,24 +50,11 @@ export function Specs() {
 export function Details() {
     return (
         <section id="details" className="section details">
-            <header className="section-head">
+            <header className="section-head section-head-center">
                 <h2 className="section-title">Details</h2>
-                <p className="section-lede">Four views of the concept.</p>
+                <p className="section-lede">Four views of the concept. Use the arrows or pick a view.</p>
             </header>
-            <div className="detail-grid">
-                {details.map((item) => (
-                    <figure key={item.caption} className={`detail${item.wide ? " detail-wide" : ""}`}>
-                        <Image
-                            src={item.image}
-                            alt={item.alt}
-                            placeholder="blur"
-                            fill
-                            sizes={item.wide ? "(max-width: 760px) 100vw, 60vw" : "(max-width: 760px) 100vw, 40vw"}
-                        />
-                        <figcaption className="detail-caption">{item.caption}</figcaption>
-                    </figure>
-                ))}
-            </div>
+            <DetailGallery views={details} />
         </section>
     );
 }
@@ -61,8 +62,9 @@ export function Details() {
 export function Faq() {
     return (
         <section id="faq" className="section faq">
-            <header className="section-head">
+            <header className="section-head section-head-center">
                 <h2 className="section-title">Questions</h2>
+                <p className="section-lede">About the concept, the fit and what Nova is for.</p>
             </header>
             <div className="faq-list">
                 {faqs.map((item) => (
