@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { chapters, colorways } from "../product";
-import { clamp01, scenes } from "../experience/scenes";
+import { clamp01, parts, scenes } from "../experience/scenes";
 import { SceneErrorBoundary } from "../experience/SceneErrorBoundary";
 import { BuyBox } from "./BuyBox";
 
@@ -30,18 +30,23 @@ const SCRUB_RATE = 6;
 // Radians of turn per pixel dragged, and per arrow-key press.
 const DRAG_SPEED = 0.011;
 const KEY_TURN = 0.45;
+// How far the visitor scrolls (in progress, 0-1) before a part view lets go.
+const FOCUS_RELEASE = 0.06;
 
 export function ProductExperience() {
     const [colorway, setColorway] = useState(colorways[0]);
     const [sceneActive, setSceneActive] = useState(true);
+    const [activePart, setActivePart] = useState(null);
     const sectionRef = useRef(null);
     const blockRefs = useRef([]);
     const trackRefs = useRef([]);
     const progressRef = useRef(0);
     const spinRef = useRef({ yaw: 0, pitch: 0, velocity: 0, dragging: false });
+    const focusRef = useRef(null); // the part view a tile asked for
+    const focusAtRef = useRef(0); // scroll progress when it asked
 
-    // The sleeve colour belongs to the pressing: the whole page's ground
-    // follows the selected colorway (see the [data-colorway] rules).
+    // The accent belongs to the colorway, like a phone's theme colour: every
+    // live state on the page follows it (see the [data-colorway] rules).
     useEffect(() => {
         document.documentElement.dataset.colorway = colorway.id;
     }, [colorway]);
@@ -109,6 +114,11 @@ export function ProductExperience() {
 
         const onScroll = () => {
             measure();
+            // Scrolling on hands the camera back to the chapters.
+            if (focusRef.current && Math.abs(target - focusAtRef.current) > FOCUS_RELEASE) {
+                focusRef.current = null;
+                setActivePart(null);
+            }
             if (!frame) frame = requestAnimationFrame(tick);
         };
 
@@ -166,6 +176,31 @@ export function ProductExperience() {
         spinRef.current.velocity += step * 4;
     };
 
+    const selectPart = (part) => {
+        if (activePart === part.id) {
+            focusRef.current = null;
+            setActivePart(null);
+            return;
+        }
+        focusRef.current = part;
+        focusAtRef.current = progressRef.current;
+        spinRef.current.velocity = 0; // let any spin settle back to rest
+        setActivePart(part.id);
+    };
+
+    // Tiles tilt toward the finger while pressed.
+    const tiltTile = (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        e.currentTarget.style.setProperty("--tilt-x", `${(-y * 14).toFixed(1)}deg`);
+        e.currentTarget.style.setProperty("--tilt-y", `${(x * 14).toFixed(1)}deg`);
+    };
+    const untiltTile = (e) => {
+        e.currentTarget.style.removeProperty("--tilt-x");
+        e.currentTarget.style.removeProperty("--tilt-y");
+    };
+
     const goTo = (index) => {
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const block = blockRefs.current[index];
@@ -195,6 +230,7 @@ export function ProductExperience() {
                         <Experience
                             progressRef={progressRef}
                             spinRef={spinRef}
+                            focusRef={focusRef}
                             tint={colorway.tint}
                             active={sceneActive}
                         />
@@ -203,10 +239,10 @@ export function ProductExperience() {
 
                 <h1 className="cover-title">Nova</h1>
                 <p className="stage-hint" aria-hidden="true">
-                    Drag to turn
+                    Drag the shoe to turn it, or pick a part
                 </p>
 
-                <nav className="tracklist" aria-label="Chapters">
+                <nav className="pivot" aria-label="Chapters">
                     <ol>
                         {scenes.map((scene, i) => (
                             <li key={scene.id}>
@@ -216,13 +252,29 @@ export function ProductExperience() {
                                     aria-current={i === 0 ? "true" : undefined}
                                     onClick={() => goTo(i)}
                                 >
-                                    <span className="track-no">{String(i + 1).padStart(2, "0")}</span>
                                     {scene.label}
                                 </button>
                             </li>
                         ))}
                     </ol>
                 </nav>
+
+                <div className="part-tiles" role="group" aria-label="Look closer at a part">
+                    {parts.map((part) => (
+                        <button
+                            key={part.id}
+                            type="button"
+                            className="tile part-tile"
+                            aria-pressed={activePart === part.id}
+                            onClick={() => selectPart(part)}
+                            onPointerDown={tiltTile}
+                            onPointerUp={untiltTile}
+                            onPointerLeave={untiltTile}
+                        >
+                            {part.label}
+                        </button>
+                    ))}
+                </div>
             </div>
 
             <div className="pdp-info">

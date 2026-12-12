@@ -32,7 +32,7 @@ const wrapAngle = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 // scroll-linked turn, a small pointer tilt, a smooth colour change when the
 // colorway changes, and the visitor's own spin (spinRef, written by the
 // stage's drag and arrow-key handlers).
-export function Model({ progressRef, spinRef, tint, scale = 0.0024, ...props }) {
+export function Model({ progressRef, spinRef, focusRef, tint, scale = 0.0024, ...props }) {
     const { nodes, materials } = useGLTF(MODEL_URL, false, true, configureGLTFLoader);
     const modelRef = useRef();
     const targetColors = useMemo(
@@ -66,11 +66,14 @@ export function Model({ progressRef, spinRef, tint, scale = 0.0024, ...props }) 
         const pitch = spin?.pitch ?? 0;
         const hover = spin?.dragging ? 0 : 1;
 
-        const turn = progress * Math.PI * 1.15;
+        // A part view holds the shoe at its resting turn so the camera can
+        // find the part; otherwise the shoe turns with the scroll.
+        const focused = Boolean(focusRef?.current);
+        const turn = focused ? 0 : progress * Math.PI * 1.15;
         const targetY = BASE_YAW + turn + yaw + hover * (pointer.x * 0.14 + Math.sin(t * 0.45) * 0.03);
         // While the visitor holds the shoe it follows the finger without lag.
         model.rotation.y = spin?.dragging ? targetY : damp(model.rotation.y, targetY, 6, delta);
-        model.rotation.x = damp(model.rotation.x, Math.sin(progress * Math.PI) * 0.12 + pitch - hover * pointer.y * 0.08, 6, delta);
+        model.rotation.x = damp(model.rotation.x, (focused ? 0 : Math.sin(progress * Math.PI) * 0.12) + pitch - hover * pointer.y * 0.08, 6, delta);
         model.rotation.z = damp(model.rotation.z, Math.sin(t * 0.55) * 0.015, 2.4, delta);
         model.position.y = damp(model.position.y, (props.position?.[1] ?? 0) + Math.sin(t * 0.8) * 0.02, 4, delta);
 

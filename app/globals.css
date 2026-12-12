@@ -1,36 +1,33 @@
-/* Nova: pop single sleeve.
-   One flat, saturated ground owns the page and belongs to the selected
-   colorway (the pressing). Deep brown ink for reading text, a fat rounded
-   logotype for the name and section titles, off-white label cards for the
-   buy box and spec sheet, and rounded pills for every control. */
+/* Nova: metro tiles.
+   Pure black ground, white ink, giant light lowercase cropped off the edge,
+   and flat square tiles with no chrome. One accent owns every live state,
+   and it belongs to the selected colorway, like a phone's theme colour.
+   No gradients, bevels, glass or glow. */
 
 :root {
-  --ground: #fe5800; /* Sea Salt: tangerine */
-  --cover-ink: #ffffff; /* the logotype on this ground */
-  --ink: #3a1f16;
-  --ink-soft: #5a3426;
-  --label: #fff8ee;
-  --label-ink: #3a1f16;
-  --label-muted: #7a5244;
-  --rule: rgba(58, 31, 22, 0.28);
+  --black: #000000;
+  --white: #ffffff;
+  --muted: #9a9a9a; /* 7.4:1 on black, 6:1 on a tile */
+  --tile: #1f1f1f;
+  --tile-hover: #2b2b2b;
+  --rule: #2a2a2a;
+  --accent: #00bde3; /* Sea Salt: cyan */
+  --on-accent: #000000;
+  --error: #ff6b5e;
   --nav-h: 64px;
   --gutter: clamp(20px, 4vw, 64px);
-  --card-radius: 24px;
-  --pill: 999px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --fade: 0.7s cubic-bezier(0.33, 1, 0.68, 1);
+  --fade: 0.5s cubic-bezier(0.33, 1, 0.68, 1);
 }
 
-/* Each pressing's sleeve colour. Contrast: deep brown on every ground is
-   4.7:1 or better; the logotype is large text (3:1 or better). */
+/* The accent for each colorway. Black text on every accent (4.6:1 or
+   better); each accent as text on black is 4.6:1 or better. */
 html[data-colorway="phantom"] {
-  --ground: #f6d6b3;
-  --cover-ink: #3a1f16;
+  --accent: #e6007e;
 }
 
 html[data-colorway="solar"] {
-  --ground: #00c7c3;
-  --cover-ink: #3a1f16;
+  --accent: #a4e600;
 }
 
 *,
@@ -42,33 +39,20 @@ html[data-colorway="solar"] {
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--nav-h);
-  scrollbar-color: var(--ink) var(--ground);
-  background: var(--ground);
-  transition: background-color var(--fade);
+  scrollbar-color: #3a3a3a var(--black);
+  background: var(--black);
+  color-scheme: dark;
 }
 
 body {
   margin: 0;
-  color: var(--ink);
-  font-family: var(--font-text), system-ui, sans-serif;
+  color: var(--white);
+  font-family: var(--font-metro), system-ui, sans-serif;
   font-size: 17px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   font-variant-numeric: tabular-nums;
-  caret-color: var(--ink);
-}
-
-/* Matte offset paper: a fine grain over every region, never over controls'
-   hit areas (pointer-events: none). */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  pointer-events: none;
-  opacity: 0.22;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .12 0 0 0 0 .09 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  caret-color: var(--accent);
 }
 
 a {
@@ -85,6 +69,7 @@ h1,
 h2,
 h3 {
   margin: 0;
+  font-weight: 300;
   text-wrap: balance;
 }
 
@@ -93,12 +78,12 @@ p {
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--label);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 :focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 2px solid var(--white);
   outline-offset: 3px;
 }
 
@@ -115,20 +100,37 @@ p {
   border: 0;
 }
 
-/* Shared parts */
+/* The tile: flat, square, no border. Hover lifts its grey a step; pressing
+   tilts it toward the finger; selection floods it with the accent. */
 
-.caps {
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.tile {
+  display: flex;
+  border: 0;
+  border-radius: 0;
+  background: var(--tile);
+  color: var(--white);
+  cursor: pointer;
+  transform: perspective(600px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))
+    scale(var(--tile-scale, 1));
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.25s var(--ease-out);
 }
 
-/* The sleeve's printed label: off-white card, deep brown ink. */
-.label-card {
-  background: var(--label);
-  color: var(--label-ink);
-  border-radius: var(--card-radius);
-  padding: clamp(24px, 2.6vw, 36px);
+.tile:hover {
+  background: var(--tile-hover);
+}
+
+.tile:active {
+  --tile-scale: 0.97;
+  transition-duration: 0.2s, 0.2s, 0.08s;
+}
+
+.tile[aria-pressed="true"],
+input:checked + .tile {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 /* Navigation */
@@ -142,59 +144,55 @@ p {
   align-items: center;
   gap: 40px;
   padding: 0 var(--gutter);
-  background: var(--ground);
-  border-bottom: 2px solid var(--ink);
-  transition: background-color var(--fade);
+  background: var(--black);
+  border-bottom: 1px solid var(--rule);
 }
 
 .brand {
   display: inline-flex;
   align-items: baseline;
   gap: 10px;
-  font: 400 28px/1 var(--font-cover), system-ui, sans-serif;
-  color: var(--ink);
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
 }
 
 .brand-tag {
-  font: 600 12px/1 var(--font-text), system-ui, sans-serif;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
 }
 
 .nav-links {
   display: flex;
-  gap: 30px;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  gap: 28px;
+  font-size: 16px;
+  text-transform: lowercase;
+  color: var(--muted);
 }
 
 .nav-links a {
-  padding: 4px 0;
-  border-bottom: 2px solid transparent;
-  transition: border-color 0.2s;
+  transition: color 0.2s;
 }
 
 .nav-links a:hover {
-  border-bottom-color: var(--ink);
+  color: var(--white);
 }
 
 .nav-cta {
   margin-left: auto;
-  padding: 9px 20px;
-  border: 2px solid var(--ink);
-  border-radius: var(--pill);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transition: background-color 0.2s, color 0.2s;
+  padding: 10px 18px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: lowercase;
+  transition: filter 0.2s, background-color var(--fade);
 }
 
 .nav-cta:hover {
-  background: var(--ink);
-  color: var(--label);
+  filter: brightness(1.12);
 }
 
 .menu-toggle {
@@ -212,21 +210,19 @@ p {
   left: 0;
   right: 0;
   display: grid;
-  padding: 8px var(--gutter) 20px;
-  background: var(--ground);
-  border-bottom: 2px solid var(--ink);
+  padding: 8px var(--gutter) 24px;
+  background: var(--black);
+  border-bottom: 1px solid var(--rule);
 }
 
 .mobile-menu a {
-  padding: 14px 0;
-  border-bottom: 1px solid var(--rule);
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  padding: 12px 0;
+  font-size: 32px;
+  font-weight: 300;
+  text-transform: lowercase;
 }
 
-/* Product: the cover (stage) pinned beside the label and the chapters */
+/* Product: the live stage pinned beside the buy column */
 
 .pdp {
   display: grid;
@@ -242,6 +238,23 @@ p {
   overflow: hidden;
 }
 
+/* The name, giant and light, running off the stage's right edge. The shoe
+   sits in front of it. */
+.cover-title {
+  position: absolute;
+  z-index: 0;
+  top: -0.1em;
+  left: calc(var(--gutter) - 0.05em);
+  margin: 0;
+  font-size: clamp(180px, 30vw, 460px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 .stage-canvas,
 .stage-placeholder {
   position: absolute;
@@ -249,6 +262,7 @@ p {
 }
 
 .stage-canvas {
+  z-index: 1;
   cursor: grab;
   touch-action: pan-y;
 }
@@ -258,36 +272,21 @@ p {
 }
 
 .stage-canvas:focus-visible {
-  outline-offset: -6px;
-  border-radius: var(--card-radius);
+  outline-offset: -4px;
 }
 
 .stage-canvas canvas {
   display: block;
 }
 
-/* The logotype, set huge on the cover like the sleeve's title. */
-.cover-title {
-  position: absolute;
-  top: clamp(12px, 2vw, 28px);
-  left: var(--gutter);
-  margin: 0;
-  font: 400 clamp(88px, 13vw, 210px) / 0.85 var(--font-cover), system-ui, sans-serif;
-  letter-spacing: -0.02em;
-  color: var(--cover-ink);
-  pointer-events: none;
-  transition: color var(--fade);
-}
-
 .stage-hint {
   position: absolute;
-  right: 24px;
-  bottom: 24px;
+  z-index: 2;
+  left: var(--gutter);
+  bottom: 146px;
   margin: 0;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 14px;
+  color: var(--muted);
   pointer-events: none;
 }
 
@@ -297,58 +296,64 @@ p {
   display: grid;
   place-items: center;
   padding: 24px;
+  color: var(--muted);
   text-align: center;
-  font-size: 15px;
 }
 
-/* The tracklist on the cover: the chapters, numbered like a sleeve. */
+/* Part tiles: the doors into the shoe */
 
-.tracklist {
+.part-tiles {
   position: absolute;
+  z-index: 2;
   left: var(--gutter);
-  bottom: 22px;
+  bottom: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 108px);
+  gap: 6px;
 }
 
-.tracklist ol {
-  display: grid;
-  gap: 2px;
+.part-tile {
+  align-items: flex-end;
+  height: 108px;
+  padding: 10px 12px;
+  font-size: 17px;
+  text-align: left;
+}
+
+/* The pivot: chapter headers, the current one in white */
+
+.pivot {
+  position: absolute;
+  z-index: 2;
+  right: 24px;
+  bottom: 18px;
+}
+
+.pivot ol {
   margin: 0;
   padding: 0;
   list-style: none;
+  text-align: right;
 }
 
-.tracklist button {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  padding: 6px 14px 6px 10px;
-  margin-left: -10px;
+.pivot button {
+  padding: 2px 0 2px 16px;
   border: 0;
-  border-radius: var(--pill);
-  background: transparent;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  background: none;
+  color: var(--muted);
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1.25;
   cursor: pointer;
-  transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+  transition: color 0.25s var(--ease-out);
 }
 
-.track-no {
-  font-weight: 500;
+.pivot button:hover,
+.pivot button[aria-current] {
+  color: var(--white);
 }
 
-.tracklist button:hover {
-  background: rgba(255, 248, 238, 0.45);
-}
-
-/* The playing track: the only filled row. */
-.tracklist button[aria-current] {
-  background: var(--ink);
-  color: var(--label);
-}
-
-/* The column: the label card, then the chapters */
+/* The column: buy, then the chapters */
 
 .pdp-block {
   min-height: calc(100svh - var(--nav-h));
@@ -362,7 +367,7 @@ p {
   min-height: 72svh;
 }
 
-/* Buy box */
+/* Buy */
 
 .buy {
   max-width: 500px;
@@ -372,27 +377,28 @@ p {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 4px 14px;
+  gap: 4px 16px;
   margin: 0;
   font-size: 15px;
-  color: var(--label-muted);
+  color: var(--muted);
 }
 
 .buy-price {
-  font: 400 44px/1 var(--font-cover), system-ui, sans-serif;
-  color: var(--label-ink);
+  font-size: 56px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--white);
 }
 
 .buy-summary {
-  margin: 14px 0 0;
+  margin: 16px 0 0;
   max-width: 44ch;
   font-size: 17px;
-  line-height: 1.55;
-  color: var(--ink-soft);
 }
 
 .option {
-  margin: 22px 0 0;
+  margin: 26px 0 0;
   padding: 0;
   border: 0;
   min-width: 0;
@@ -401,63 +407,41 @@ p {
 .option legend {
   padding: 0;
   margin-bottom: 10px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: lowercase;
 }
 
 .option-value {
   margin-left: 8px;
-  font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--label-muted);
+  font-weight: 400;
+  color: var(--muted);
 }
 
 .swatches {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
 }
 
-.swatch {
-  cursor: pointer;
-}
-
-.swatch-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 16px 0 8px;
-  border: 2px solid var(--rule);
-  border-radius: var(--pill);
+.swatch-tile {
+  flex-direction: column;
+  justify-content: space-between;
+  height: 96px;
+  padding: 10px 12px;
   font-size: 15px;
-  font-weight: 600;
-  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+  text-transform: lowercase;
 }
 
-.swatch-dot {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px rgba(58, 31, 22, 0.25);
+.swatch-chip {
+  width: 28px;
+  height: 28px;
 }
 
-.swatch:hover .swatch-pill {
-  border-color: var(--label-ink);
-}
-
-.swatch input:checked + .swatch-pill {
-  background: var(--label-ink);
-  border-color: var(--label-ink);
-  color: var(--label);
-}
-
-.swatch input:focus-visible + .swatch-pill {
-  outline: 3px solid var(--label-ink);
-  outline-offset: 2px;
+.swatch input:focus-visible + .tile,
+.size input:focus-visible + .tile {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
 }
 
 .sizes {
@@ -469,55 +453,62 @@ p {
 .size span {
   display: grid;
   place-items: center;
-  height: 44px;
-  border: 2px solid var(--rule);
-  border-radius: var(--pill);
+  height: 48px;
+  background: var(--tile);
   font-size: 16px;
-  font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+  transition: background-color 0.15s, color 0.15s;
 }
 
 .size span:hover {
-  border-color: var(--label-ink);
+  background: var(--tile-hover);
 }
 
 .size input:checked + span {
-  background: var(--label-ink);
-  border-color: var(--label-ink);
-  color: var(--label);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .size input:focus-visible + span {
-  outline: 3px solid var(--label-ink);
-  outline-offset: 2px;
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
 }
 
 .option-error {
   margin: 10px 0 0;
   font-size: 15px;
-  font-weight: 700;
-  color: #a3241b;
+  color: var(--error);
 }
 
 .buy-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   width: 100%;
-  height: 58px;
-  margin-top: 24px;
+  height: 64px;
+  margin-top: 26px;
+  padding: 0 20px;
   border: 0;
-  border-radius: var(--pill);
-  background: var(--label-ink);
-  color: var(--label);
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 22px;
+  font-weight: 400;
+  text-transform: lowercase;
   cursor: pointer;
-  transition: background-color 0.2s, transform 0.12s var(--ease-out);
+  transition: filter 0.2s, transform 0.12s var(--ease-out), background-color var(--fade);
+}
+
+.buy-cta svg,
+.launch-cta svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: square;
 }
 
 .buy-cta:hover {
-  background: #57301f;
+  filter: brightness(1.12);
 }
 
 .buy-cta:active {
@@ -527,61 +518,58 @@ p {
 .buy-fine {
   margin: 10px 0 0;
   font-size: 14px;
-  color: var(--label-muted);
-  text-align: center;
+  color: var(--muted);
 }
 
 .quick-specs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin: 24px 0 0;
-  border-top: 2px solid var(--label-ink);
+  gap: 6px;
+  margin: 26px 0 0;
 }
 
 .quick-specs div {
-  padding-top: 14px;
+  padding: 12px;
+  background: var(--tile);
 }
 
 .quick-specs dt {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--label-muted);
+  font-size: 13px;
+  color: var(--muted);
 }
 
 .quick-specs dd {
-  margin: 4px 0 0;
-  font-size: 24px;
-  font-weight: 700;
+  margin: 6px 0 0;
+  font-size: 26px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
 }
 
-/* Chapters: set straight on the sleeve colour */
+/* Chapters */
 
 .chapter-copy {
   max-width: 480px;
 }
 
 .chapter-title {
-  font-size: clamp(34px, 3.4vw, 50px);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
+  font-size: clamp(36px, 3.6vw, 54px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-transform: lowercase;
 }
 
 .chapter-body {
   margin: 20px 0 0;
-  font-size: 19px;
-  line-height: 1.55;
+  font-size: 18px;
+  line-height: 1.6;
 }
 
 .chapter-note {
   margin: 20px 0 0;
   padding-top: 16px;
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--rule);
   font-size: 16px;
-  line-height: 1.55;
+  color: var(--muted);
 }
 
 /* Toast */
@@ -595,10 +583,10 @@ p {
   align-items: center;
   gap: 16px;
   width: min(400px, calc(100vw - 40px));
-  padding: 16px 20px;
+  padding: 16px 18px;
+  background: var(--tile);
   font-size: 15px;
   line-height: 1.45;
-  box-shadow: 0 16px 32px -18px rgba(58, 31, 22, 0.6);
   animation: toast-in 0.3s var(--ease-out);
 }
 
@@ -631,7 +619,7 @@ p {
 
 .section {
   padding: clamp(80px, 10vw, 140px) var(--gutter);
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--rule);
 }
 
 .section-head {
@@ -639,29 +627,30 @@ p {
   grid-template-columns: 1fr 1fr;
   gap: 24px;
   align-items: end;
-  margin-bottom: 44px;
+  margin-bottom: 48px;
 }
 
 .section-title {
-  font: 400 clamp(52px, 7vw, 96px) / 0.9 var(--font-cover), system-ui, sans-serif;
-  color: var(--cover-ink);
-  transition: color var(--fade);
+  font-size: clamp(64px, 9vw, 140px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
 }
 
 .section-lede {
   margin: 0;
   max-width: 40ch;
-  font-size: 17px;
+  color: var(--muted);
 }
 
-.spec-card {
+.spec-panel {
   max-width: 1100px;
 }
 
 .spec-table {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  column-gap: clamp(24px, 5vw, 72px);
+  gap: 6px;
   margin: 0;
 }
 
@@ -670,26 +659,18 @@ p {
   justify-content: space-between;
   align-items: baseline;
   gap: 24px;
-  padding: 16px 0;
-  border-bottom: 2px solid var(--rule);
+  padding: 18px 16px;
+  background: var(--tile);
   font-size: 18px;
 }
 
-.spec-table div:nth-last-child(-n + 2) {
-  border-bottom: 0;
-}
-
 .spec-table dt {
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--label-muted);
+  color: var(--muted);
+  text-transform: lowercase;
 }
 
 .spec-table dd {
   margin: 0;
-  font-weight: 700;
   text-align: right;
 }
 
@@ -697,7 +678,7 @@ p {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   grid-auto-rows: clamp(260px, 32vw, 520px);
-  gap: 14px;
+  gap: 6px;
 }
 
 .detail {
@@ -705,8 +686,7 @@ p {
   grid-column: span 5;
   margin: 0;
   overflow: hidden;
-  border-radius: var(--card-radius);
-  background: var(--label);
+  background: var(--tile);
 }
 
 .detail-wide {
@@ -719,25 +699,20 @@ p {
 
 .detail-caption {
   position: absolute;
-  left: 14px;
-  bottom: 14px;
-  padding: 6px 14px;
-  border-radius: var(--pill);
-  background: var(--label);
-  color: var(--label-ink);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  left: 0;
+  bottom: 0;
+  padding: 10px 14px;
+  background: var(--black);
+  font-size: 16px;
+  text-transform: lowercase;
 }
 
 .faq-list {
   max-width: 860px;
-  border-top: 2px solid var(--ink);
 }
 
 .faq details {
-  border-bottom: 2px solid var(--rule);
+  border-top: 1px solid var(--rule);
 }
 
 .faq summary {
@@ -746,10 +721,9 @@ p {
   align-items: center;
   gap: 24px;
   padding: 22px 0;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  font-size: 26px;
+  font-weight: 300;
+  letter-spacing: -0.01em;
   cursor: pointer;
   list-style: none;
 }
@@ -760,40 +734,87 @@ p {
 
 .faq summary svg {
   flex: none;
-  width: 18px;
-  height: 18px;
-  stroke: var(--ink);
-  stroke-width: 2.5;
-  stroke-linecap: round;
+  width: 20px;
+  height: 20px;
+  stroke: var(--white);
+  stroke-width: 1.5;
+  stroke-linecap: square;
   transition: transform 0.3s var(--ease-out);
 }
 
 .faq details[open] summary svg {
   transform: rotate(45deg);
+  stroke: var(--accent);
 }
 
 .faq details p {
-  margin: 0 0 24px;
+  margin: 0 0 26px;
   max-width: 62ch;
   font-size: 18px;
   line-height: 1.6;
+  color: var(--muted);
 }
 
-/* Footer: the back of the sleeve */
+/* Launch: the last call to action */
+
+.launch {
+  padding-bottom: clamp(100px, 12vw, 180px);
+}
+
+.launch-title {
+  max-width: 12ch;
+  font-size: clamp(64px, 9vw, 140px);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
+  color: var(--accent);
+  transition: color var(--fade);
+}
+
+.launch-body {
+  max-width: 46ch;
+  margin: 28px 0 0;
+  font-size: 19px;
+  color: var(--muted);
+}
+
+.launch-cta {
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  width: min(420px, 100%);
+  height: 64px;
+  margin-top: 32px;
+  padding: 0 20px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 22px;
+  text-transform: lowercase;
+}
+
+.launch-cta:hover {
+  background: var(--accent);
+  filter: brightness(1.12);
+}
+
+/* Footer */
 
 .site-footer {
   display: grid;
   grid-template-columns: auto 1fr auto;
   gap: 40px;
   align-items: start;
-  padding: 44px var(--gutter);
-  background: var(--ink);
-  color: var(--label);
+  padding: 40px var(--gutter);
+  border-top: 1px solid var(--rule);
   font-size: 14px;
+  color: var(--muted);
 }
 
 .footer-brand {
-  font: 400 30px/1 var(--font-cover), system-ui, sans-serif;
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--white);
 }
 
 .footer-note {
@@ -802,7 +823,7 @@ p {
   line-height: 1.6;
 }
 
-/* Tablet & phone: the cover pins to the top, the chapters scroll beneath */
+/* Tablet & phone: the stage pins to the top, chapters scroll beneath */
 
 @media (max-width: 899px) {
   .nav-links,
@@ -822,40 +843,31 @@ p {
 
   .pdp-stage {
     z-index: 2;
-    height: 46svh;
-    background: var(--ground);
-    border-bottom: 2px solid var(--ink);
-    transition: background-color var(--fade);
+    height: 50svh;
+    background: var(--black);
+    border-bottom: 1px solid var(--rule);
   }
 
   .cover-title {
-    font-size: clamp(64px, 20vw, 110px);
+    font-size: 44vw;
   }
 
-  .stage-hint {
+  .stage-hint,
+  .pivot {
     display: none;
   }
 
-  .tracklist {
+  .part-tiles {
     left: 12px;
     right: 12px;
-    bottom: 10px;
+    bottom: 12px;
+    grid-template-columns: repeat(4, 1fr);
   }
 
-  .tracklist ol {
-    grid-template-columns: repeat(4, auto);
-    justify-content: space-between;
-  }
-
-  .tracklist button {
-    margin: 0;
-    padding: 6px 10px;
-    font-size: 12px;
-    gap: 6px;
-  }
-
-  .track-no {
-    display: none;
+  .part-tile {
+    height: 56px;
+    padding: 8px 10px;
+    font-size: 15px;
   }
 
   .pdp-info {
@@ -864,7 +876,7 @@ p {
 
   .pdp-block {
     min-height: 0;
-    padding: 28px 0;
+    padding: 32px 0;
   }
 
   .chapter {
@@ -878,10 +890,6 @@ p {
   .section-head,
   .spec-table {
     grid-template-columns: 1fr;
-  }
-
-  .spec-table div:nth-last-child(2) {
-    border-bottom: 2px solid var(--rule);
   }
 
   .detail,
@@ -904,11 +912,9 @@ p {
     scroll-behavior: auto;
   }
 
-  html,
-  .site-nav,
-  .pdp-stage,
-  .cover-title,
-  .section-title {
+  .tile,
+  .buy-cta,
+  .launch-title {
     transition: none;
   }
 

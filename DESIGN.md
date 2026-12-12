@@ -1,197 +1,154 @@
 ---
 name: Nova
-description: A concept road-running shoe released like a 1960s French pop single, with a live 3D cover star.
+description: A concept road-running shoe shown as a metro screen. Black ground, flat tiles, giant light lowercase, and a live 3D shoe you open part by part.
 colors:
-  sleeve-tangerine: "#fe5800"
-  sleeve-beige: "#f6d6b3"
-  sleeve-turquoise: "#00c7c3"
-  deep-brown-ink: "#3a1f16"
-  brown-ink-soft: "#5a3426"
-  label-off-white: "#fff8ee"
-  label-muted: "#7a5244"
-  cover-white: "#ffffff"
-  error-red: "#a3241b"
+  black-ground: "#000000"
+  white-ink: "#ffffff"
+  muted-ink: "#9a9a9a"
+  tile: "#1f1f1f"
+  tile-hover: "#2b2b2b"
+  rule: "#2a2a2a"
+  accent-sea-salt-cyan: "#00bde3"
+  accent-phantom-magenta: "#e6007e"
+  accent-solar-lime: "#a4e600"
+  on-accent: "#000000"
+  error: "#ff6b5e"
 typography:
   display:
-    fontFamily: "Bagel Fat One, system-ui, sans-serif"
-    fontSize: "clamp(88px, 13vw, 210px)"
-    fontWeight: 400
-    lineHeight: 0.85
-    letterSpacing: "-0.02em"
-  headline:
-    fontFamily: "Bagel Fat One, system-ui, sans-serif"
-    fontSize: "clamp(52px, 7vw, 96px)"
-    fontWeight: 400
-    lineHeight: 0.9
-  title:
-    fontFamily: "Barlow Semi Condensed, system-ui, sans-serif"
-    fontSize: "clamp(34px, 3.4vw, 50px)"
-    fontWeight: 700
+    fontFamily: "Open Sans, system-ui, sans-serif"
+    fontSize: "clamp(180px, 30vw, 460px)"
+    fontWeight: 300
     lineHeight: 1
-    letterSpacing: "-0.01em"
+    letterSpacing: "-0.04em"
+  headline:
+    fontFamily: "Open Sans, system-ui, sans-serif"
+    fontSize: "clamp(64px, 9vw, 140px)"
+    fontWeight: 300
+    lineHeight: 0.9
+    letterSpacing: "-0.04em"
+  title:
+    fontFamily: "Open Sans, system-ui, sans-serif"
+    fontSize: "clamp(36px, 3.6vw, 54px)"
+    fontWeight: 300
+    lineHeight: 1.05
+    letterSpacing: "-0.03em"
   body:
-    fontFamily: "Barlow Semi Condensed, system-ui, sans-serif"
+    fontFamily: "Open Sans, system-ui, sans-serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.55
     fontFeature: "tnum"
   label:
-    fontFamily: "Barlow Semi Condensed, system-ui, sans-serif"
-    fontSize: "13px"
-    fontWeight: 700
-    letterSpacing: "0.1em"
+    fontFamily: "Open Sans, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 600
+    lineHeight: 1.3
 rounded:
-  pill: "999px"
-  card: "24px"
+  none: "0px"
 spacing:
+  tile-gap: "6px"
   gutter: "clamp(20px, 4vw, 64px)"
-  nav-height: "64px"
-  control-gap: "6px"
-  field-gap: "22px"
+  section: "clamp(80px, 10vw, 140px)"
 components:
-  button-primary:
-    backgroundColor: "{colors.deep-brown-ink}"
-    textColor: "{colors.label-off-white}"
-    typography: "{typography.label}"
-    rounded: "{rounded.pill}"
-    height: "58px"
-  button-primary-hover:
-    backgroundColor: "{colors.brown-ink-soft}"
-  button-outline:
-    textColor: "{colors.deep-brown-ink}"
-    rounded: "{rounded.pill}"
-    padding: "9px 20px"
-  button-outline-hover:
-    backgroundColor: "{colors.deep-brown-ink}"
-    textColor: "{colors.label-off-white}"
-  option-pill:
-    textColor: "{colors.deep-brown-ink}"
-    rounded: "{rounded.pill}"
-    height: "44px"
-  option-pill-selected:
-    backgroundColor: "{colors.deep-brown-ink}"
-    textColor: "{colors.label-off-white}"
-  label-card:
-    backgroundColor: "{colors.label-off-white}"
-    textColor: "{colors.deep-brown-ink}"
-    rounded: "{rounded.card}"
-    padding: "clamp(24px, 2.6vw, 36px)"
-  track-row-playing:
-    backgroundColor: "{colors.deep-brown-ink}"
-    textColor: "{colors.label-off-white}"
-    rounded: "{rounded.pill}"
-    padding: "6px 14px 6px 10px"
+  tile:
+    backgroundColor: "{colors.tile}"
+    textColor: "{colors.white-ink}"
+    rounded: "{rounded.none}"
+  tile-selected:
+    backgroundColor: "{colors.accent-sea-salt-cyan}"
+    textColor: "{colors.on-accent}"
+    rounded: "{rounded.none}"
+  primary-button:
+    backgroundColor: "{colors.accent-sea-salt-cyan}"
+    textColor: "{colors.on-accent}"
+    rounded: "{rounded.none}"
+    height: "64px"
+    padding: "0 20px"
 ---
 
-# Design System: Nova
+# Nova
 
 ## Overview
 
-**Creative North Star: "The Pop Single"**
+Nova is a concept daily trainer pitched to a shoe brand. The page is built like a metro screen: a black ground, white ink and flat square tiles, with no chrome. The name runs giant and light across the stage and off its right edge, and the live 3D shoe sits in front of it. Four part tiles (upper, midsole, heel, outsole) are the doors into the shoe. Pressing one flies the camera to that part and floods the tile with the accent.
 
-Nova is presented like a 1960s French pop single. Each colorway is a pressing with its own flat, saturated sleeve colour, and the 3D shoe is the cover star: large, cropped by the edge of the stage, and set against the colour with nothing between them. The fat, rounded logotype sits huge on the cover, the chapters are the tracklist, and the buy panel is the off-white printed label.
-
-One colour owns the entire page at a time and belongs to the selected pressing. Switching colorway cross-fades the whole ground, every page region at once, along with the shoe's own tint. Everything else is deep brown ink and off-white. The density is a record sleeve's: a few large things, set confidently, with plenty of flat colour between them.
-
-**Key Characteristics:**
-- One flat sleeve colour per pressing, covering the whole page and cross-fading on change
-- A fine, warm paper grain over every region, as if offset-printed on matte stock
-- A fat rounded logotype for the name and section titles only
-- Narrow grotesque caps for tracklists, labels and specs; sentence case for reading
-- Rounded pills for every control; off-white rounded label cards for dense content
+**North Star: "The Metro Screen".** Typography and flat colour do all the work. Nothing is decorated, and only live states get colour.
 
 ## Colors
 
-A three-pressing palette of flat sleeve colours, with one brown ink and one off-white doing all the other work.
-
 ### Primary
-- **Tangerine Sleeve** (sleeve-tangerine): the Sea Salt pressing's ground and the page's default. It is also the theme colour.
-- **Warm Beige Sleeve** (sleeve-beige): the Phantom pressing's ground; the dark grey shoe reads strongly against it.
-- **Turquoise Sleeve** (sleeve-turquoise): the Solar Orange pressing's ground, the complement of the orange shoe.
+
+One accent at a time, and it belongs to the selected colorway, the way a phone's theme colour does: cyan `#00bde3` for Sea Salt, magenta `#e6007e` for Phantom, lime `#a4e600` for Solar Orange. The accent fills selected tiles, the main buttons, the open FAQ icon and the launch headline. Text on an accent is always black (4.6:1 or better).
 
 ### Neutral
-- **Deep Brown Ink** (deep-brown-ink): all reading text on every ground, rules, the primary button, selected options, and the playing track row.
-- **Soft Brown Ink** (brown-ink-soft): summary text inside label cards and the primary button's hover.
-- **Label Off-White** (label-off-white): label cards, the text on brown fills, and the footer's text.
-- **Label Muted** (label-muted): secondary text inside label cards: spec terms, fine print, the price note.
-- **Cover White** (cover-white): the logotype and section titles on the tangerine ground only.
+
+Pure black ground, white ink, muted grey `#9a9a9a` for secondary text (7.4:1 on black), and two tile greys (`#1f1f1f` at rest, `#2b2b2b` on hover). Hairline rules are `#2a2a2a`.
 
 ### Named Rules
-**The One Sleeve Rule.** The page has exactly one ground colour at a time, set by the selected pressing through `html[data-colorway]`. Nothing else on the page is a saturated colour except the shoe.
 
-**The Legible Pressing Rule.** Every ground must keep deep brown ink at 4.5:1 or better, and every logotype colour at 3:1 or better as large text. That is why the logotype is white on tangerine and brown on beige and turquoise. A new pressing chooses its ground against this rule before anything else.
+**One Accent.** A screen shows one accent. Changing the colorway changes it everywhere at once.
+**Colour Means Live.** Only selected, pressed or call-to-action elements get the accent. Static content stays black, white and grey.
 
 ## Typography
 
-**Display Font:** Bagel Fat One (with system-ui)
-**Body Font:** Barlow Semi Condensed (with system-ui)
-
-**Character:** A bubbly, heavy sleeve logotype paired with a narrow, plain grotesque, much like a record's cover lettering against its printed tracklist.
+Open Sans, self-hosted by next/font, in three weights: Light 300 for every headline, Regular 400 for reading, and Semibold 600 for small labels. Headlines, labels and tile text are lowercase.
 
 ### Hierarchy
-- **Display** (400, clamp(88px, 13vw, 210px), 0.85): the product name on the cover, and nowhere else.
-- **Headline** (400, clamp(52px, 7vw, 96px), 0.9): section titles (Specifications, Details, Questions).
-- **Title** (700, clamp(34px, 3.4vw, 50px), 1, uppercase): chapter titles set straight on the sleeve colour.
-- **Body** (400, 17px, 1.55, tabular figures): reading text; 19px in chapters, kept to about 480px wide.
-- **Label** (600–700, 12–15px, 0.08–0.1em tracking, uppercase): tracklist rows, navigation, field legends, spec terms, the primary button.
+
+- Display: the name on the stage, 180–460px Light, cropped by the stage edge.
+- Headline: section titles and the launch headline, 64–140px Light.
+- Title: chapter titles, 36–54px Light.
+- Body: 17–19px Regular, line-height 1.55–1.6, tabular numbers.
+- Label: 13–15px Semibold for legends and small captions.
 
 ### Named Rules
-**The Logotype Is Rare Rule.** Bagel Fat One sets the name, the price and section titles. It never sets a sentence, a button or a label.
+
+**Light Is Loud.** Size, not weight, makes a headline. Headlines never go bolder than 300.
 
 ## Layout
 
-On desktop the product section is a two-column grid: the cover stage takes about 58% (1.4fr) and stays pinned under the 64px navigation. The column on the right holds the label card and then the three chapters, each about one screen tall, so scrolling plays the tracklist. Page gutters are clamp(20px, 4vw, 64px).
-
-Below 900px the cover pins across the top at 46% of the viewport height, and the tracklist becomes a single row of four pills along its bottom edge. Chapters scroll underneath, and progress is measured from the middle of the visible area below the cover. Sections below the product (specs, details, questions) are full-width, separated by 2px brown rules, with a two-column head (title, then a short lede) that stacks on phones.
+On desktop the stage is pinned on the left and the buy column scrolls on the right. Chapters scroll beneath the buy box and drive the camera. The chapter pivot (overview, upper, midsole, fit) sits bottom-right of the stage, with the current chapter in white. Below 900px the stage pins to the top half of the screen and the part tiles form a row along its bottom edge.
 
 ## Elevation & Depth
 
-Flat. Depth comes from the 3D shoe and its soft brown contact shadow on the printed ground, never from the interface. Cards and pills sit flat on the sleeve colour with no shadow. The one exception is the transient toast, which floats with a soft brown ambient shadow (`0 16px 32px -18px rgba(58, 31, 22, 0.6)`).
+Flat. No shadows, gradients, glass or glow. The only depth on the page is the 3D shoe and its contact shadow.
 
 ### Named Rules
-**The Printed Surface Rule.** Interface parts are printed on the sleeve, not lifted off it. Add a shadow only to something that genuinely floats above the page, like a toast.
+
+**No Chrome.** Tiles have no border, radius or shadow.
 
 ## Shapes
 
-Two shapes do everything: the full pill (999px) for every control, and the rounded label card (24px) for dense content and photographs. Rules are 2px solid deep brown. Option pills use a 2px border in 28%-opacity brown, which turns solid brown when hovered or selected.
+Every shape is square: tiles, buttons, swatches, captions. Tiles sit 6px apart.
 
 ## Components
 
+### Tiles
+
+Flat `#1f1f1f` squares. Hover lifts the grey a step. Pressing tilts the tile toward the finger (up to 7°) and scales it to 0.97. A selected tile floods with the accent and its text turns black.
+
+### Part tiles
+
+Four 108px tiles on the stage (56px tall on mobile). Each one flies the camera to a fixed view of that part and holds the shoe at its resting turn. Pressing the same tile again, or scrolling on, hands the camera back to the chapters.
+
 ### Buttons
-- **Shape:** full pill (999px).
-- **Primary:** deep brown fill with off-white uppercase label text, full width, 58px tall. It is the only filled button on the page ("Notify me at launch").
-- **Hover / Focus:** the fill lightens to soft brown, and the button shrinks slightly (0.985) while pressed. Focus shows a 3px brown outline offset by 3px.
-- **Outline:** a 2px brown pill with uppercase text (the navigation "Notify me"), which fills brown on hover.
 
-### Chips
-- **Style:** pressing pills show a 24px colour dot and the pressing's name; size pills are 44px tall in a six-column grid (four on phones).
-- **State:** a selected pill fills deep brown with off-white text. Unselected pills keep only the light brown border.
-
-### Cards / Containers
-- **Corner Style:** 24px.
-- **Background:** label off-white with deep brown text.
-- **Shadow Strategy:** none (see Elevation & Depth).
-- **Internal Padding:** clamp(24px, 2.6vw, 36px).
+The main buttons are 64px accent bars with lowercase 22px text and a square-capped arrow on the right.
 
 ### Navigation
-- **Style:** a sticky 64px bar in the current sleeve colour, with a 2px brown bottom rule. The wordmark is in Bagel Fat One. Links are uppercase tracked labels that gain a 2px brown underline on hover. On phones the links collapse behind a menu toggle.
 
-### Tracklist
-The chapters, numbered like the tracklist on a sleeve. Each row is a pill button with a track number and an uppercase title. The playing track (the chapter currently in view) is the only filled row: deep brown with off-white text. Clicking a row scrolls its chapter to the reading line.
-
-### Cover Stage
-A transparent WebGL canvas over the sleeve colour. Visitors can drag the shoe horizontally to spin it; a released flick coasts, slows, then eases back to the chapter's camera view. The left and right arrow keys nudge it the same way. Vertical swipes still scroll the page on touch screens. Changing pressing cross-fades the ground colour over 0.7s and lerps the shoe's material tints at the same time.
+A black bar with a hairline rule underneath: the lowercase "nova" wordmark, muted lowercase links, and an accent "notify me" tile.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** give each new colorway its own flat sleeve colour, and check it against the Legible Pressing Rule before using it.
-- **Do** keep all reading text in deep brown ink, at 17px or larger.
-- **Do** use the pill for every control and the 24px label card for every dense block.
-- **Do** keep motion to the camera's chase, the spin, and the pressing cross-fade; respect prefers-reduced-motion by removing the fades and smooth scrolling.
+
+- Keep headlines Light and lowercase, and let size carry them.
+- Use the accent only for live states and calls to action.
+- Keep black text on the accent.
 
 ### Don't:
-- **Don't** add a second saturated colour to a page; only the shoe may carry one.
-- **Don't** set Bagel Fat One below headline size or use it for running text, buttons or labels.
-- **Don't** put labels or kickers above headings; the heading speaks for itself.
-- **Don't** add shadows to cards or pills; they are printed on the sleeve.
+
+- Add rounded corners, borders, shadows or gradients to tiles.
+- Use more than one accent on a screen.
+- Add icons where a word will do; arrows and the FAQ plus are the only glyphs.

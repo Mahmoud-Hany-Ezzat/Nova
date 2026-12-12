@@ -30,7 +30,7 @@ export function BuyBox({ colorway, onColorwayChange }) {
     };
 
     return (
-        <div className="buy label-card">
+        <div className="buy">
             <p className="buy-meta">
                 <span className="buy-price">{product.price}</span>
                 <span>Concept price for a {product.category.toLowerCase()} shoe</span>
@@ -38,7 +38,9 @@ export function BuyBox({ colorway, onColorwayChange }) {
             <p className="buy-summary">{product.summary}</p>
 
             <fieldset className="option">
-                <legend>Pressing</legend>
+                <legend>
+                    Colour <span className="option-value">{colorway.name}</span>
+                </legend>
                 <div className="swatches">
                     {colorways.map((item) => (
                         <label key={item.id} className="swatch">
@@ -50,8 +52,8 @@ export function BuyBox({ colorway, onColorwayChange }) {
                                 checked={item.id === colorway.id}
                                 onChange={() => onColorwayChange(item)}
                             />
-                            <span className="swatch-pill">
-                                <span className="swatch-dot" style={{ background: item.swatch }} aria-hidden="true" />
+                            <span className="tile swatch-tile">
+                                <span className="swatch-chip" style={{ background: item.swatch }} aria-hidden="true" />
                                 {item.name}
                             </span>
                         </label>
@@ -89,6 +91,9 @@ export function BuyBox({ colorway, onColorwayChange }) {
 
             <button type="button" className="buy-cta" onClick={requestUpdates}>
                 Notify me at launch
+                <svg viewBox="0 0 20 20" aria-hidden="true" fill="none">
+                    <path d="M4 10h11M11 5.5 15.5 10 11 14.5" />
+                </svg>
             </button>
             <p className="buy-fine">Opens an email draft. Nothing is charged; Nova is not on sale.</p>
 
@@ -102,7 +107,7 @@ export function BuyBox({ colorway, onColorwayChange }) {
             </dl>
 
             {notice && (
-                <div className="toast label-card" role="status">
+                <div className="toast" role="status">
                     <span>
                         <strong>Email draft opened.</strong> Check your mail app and press send.
                     </span>
