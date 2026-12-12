@@ -59,15 +59,17 @@ export const chapters = [
   },
 ];
 
+// Each spec names the part of the sole diagram it lights up. Measured
+// values carry both unit systems; the rest read the same in either.
 export const specs = [
-  ["Weight", "248 g (US M 9)"],
-  ["Heel stack", "38 mm"],
-  ["Forefoot stack", "32 mm"],
-  ["Drop", "6 mm"],
-  ["Midsole", "Nitrogen-infused foam"],
-  ["Upper", "Engineered knit"],
-  ["Outsole", "Blown rubber, heel and forefoot"],
-  ["Best for", "Daily training, long runs"],
+  { id: "weight", term: "Weight", metric: "248 g", imperial: "8.7 oz", note: "US Men's 9", part: "shoe" },
+  { id: "heel", term: "Heel stack", metric: "38 mm", imperial: "1.50 in", part: "heel" },
+  { id: "forefoot", term: "Forefoot stack", metric: "32 mm", imperial: "1.26 in", part: "forefoot" },
+  { id: "drop", term: "Drop", metric: "6 mm", imperial: "0.24 in", part: "drop" },
+  { id: "midsole", term: "Midsole", value: "Nitrogen-infused foam", part: "midsole" },
+  { id: "upper", term: "Upper", value: "Engineered knit", part: "upper" },
+  { id: "outsole", term: "Outsole", value: "Blown rubber, heel and forefoot", part: "outsole" },
+  { id: "use", term: "Best for", value: "Daily training, long runs", part: "shoe" },
 ];
 
 export const faqs = [
